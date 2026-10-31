@@ -5,6 +5,7 @@
 .overlay,
 .language-selector,
 .page-header,
+.hero-backgroundImage,
 .amnesty-footer-template-part,
 .page-footer,
 .btn--download {
@@ -16,6 +17,23 @@
   background-image: none !important;
   min-height: 0 !important;
   padding: var(--wp--preset--spacing--single) !important;
+}
+
+.wp-block-amnesty-core-hero .hero-title span,
+.wp-block-amnesty-core-hero .hero-content,
+.wp-block-amnesty-core-hero .hero-cta,
+.page-heroContent,
+.page-heroCta,
+.page-heroTitle span {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--wp--preset--color--black) !important;
+}
+
+.wp-block-amnesty-core-hero.has-light-background .btn,
+.page-heroBackground--light .btn {
+  border: 1px solid var(--wp--preset--color--black) !important;
+  background-color: transparent !important;
 }
 
 .page-hero .image-metadata,
