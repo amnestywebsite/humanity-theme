@@ -75,6 +75,7 @@ registerBlockType('amnesty-core/block-list', {
   ],
   supports: {
     multiple: true,
+    inserter: false,
   },
   attributes: blockAttributes,
 
