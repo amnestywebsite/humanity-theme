@@ -54,3 +54,17 @@
 .wp-block-post-terms.grid-itemMeta .wp-block-post-terms__separator ~ a {
   display: none;
 }
+
+$grid-last-visible-item: ":nth-last-child(1 of #{$grid-visible-item})";
+
+.wp-block-post-template.grid:not(.is-layout-grid) {
+  @each $count in 1, 2, 3, 5, 6, 7 {
+    &:is(:has(> :nth-child(#{$count} of #{$grid-visible-item})#{$grid-last-visible-item})) {
+      @extend %grid-#{$count};
+    }
+  }
+
+  &:is(:has(> :nth-child(4n of #{$grid-visible-item})#{$grid-last-visible-item}, > :nth-child(9 of #{$grid-visible-item}))) {
+    @extend %grid-many;
+  }
+}

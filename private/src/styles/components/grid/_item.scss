@@ -114,7 +114,8 @@ h3.grid-itemTitle > a {
   column-gap: 20px;
 }
 
-.grid-many {
+.grid-many,
+%grid-many {
   grid-template-columns: 1fr;
 
   @include mq(small) {
@@ -131,7 +132,8 @@ h3.grid-itemTitle > a {
   width: 100%;
 }
 
-.grid-2 {
+.grid-2,
+%grid-2 {
   grid-template-columns: 1fr;
 
   @include mq(small) {
@@ -139,7 +141,8 @@ h3.grid-itemTitle > a {
   }
 }
 
-.grid-5 {
+.grid-5,
+%grid-5 {
   grid-template-columns: 1fr;
 
   @include mq(small) {
@@ -151,7 +154,8 @@ h3.grid-itemTitle > a {
   }
 }
 
-.grid-5 :nth-child(n+3) {
+.grid-5 :nth-child(n+3),
+%grid-5 > :is(:nth-child(n+3 of #{$grid-visible-item})) {
   grid-column: span 3;
 
   @include mq($from: small, $until: medium) {
@@ -163,7 +167,8 @@ h3.grid-itemTitle > a {
   }
 }
 
-.grid-5 :nth-child(-n+2) {
+.grid-5 :nth-child(-n+2),
+%grid-5 > :is(:nth-child(-n+2 of #{$grid-visible-item})) {
   grid-column: span 3;
 
   @include mq($from: small, $until: medium) {
@@ -171,7 +176,8 @@ h3.grid-itemTitle > a {
   }
 }
 
-.grid-3 {
+.grid-3,
+%grid-3 {
   grid-template-columns: 1fr;
 
   @include mq(small) {
@@ -179,11 +185,13 @@ h3.grid-itemTitle > a {
   }
 }
 
-.grid-1 .grid-item {
+.grid-1 .grid-item,
+%grid-1 .grid-item {
   width: 33%;
 }
 
-.grid-6 {
+.grid-6,
+%grid-6 {
   grid-template-columns: 1fr;
 
   @include mq(small) {
@@ -195,7 +203,8 @@ h3.grid-itemTitle > a {
   }
 }
 
-.grid-6 :nth-child(-n+2) {
+.grid-6 :nth-child(-n+2),
+%grid-6 > :is(:nth-child(-n+2 of #{$grid-visible-item})) {
   grid-column: span 1;
 
   @include mq(small) {
@@ -207,7 +216,8 @@ h3.grid-itemTitle > a {
   }
 }
 
-.grid-7 {
+.grid-7,
+%grid-7 {
   grid-template-columns: 1fr;
 
   @include mq(small) {
@@ -219,7 +229,8 @@ h3.grid-itemTitle > a {
   }
 }
 
-.grid-7 :nth-child(-n+3) {
+.grid-7 :nth-child(-n+3),
+%grid-7 > :is(:nth-child(-n+3 of #{$grid-visible-item})) {
   grid-column: span 1;
 
   @include mq(x-small) {
@@ -231,7 +242,8 @@ h3.grid-itemTitle > a {
   }
 }
 
-.grid-7 :nth-child(n+4) {
+.grid-7 :nth-child(n+4),
+%grid-7 > :is(:nth-child(n+4 of #{$grid-visible-item})) {
   grid-column: span 1;
 
   @include mq(x-small) {

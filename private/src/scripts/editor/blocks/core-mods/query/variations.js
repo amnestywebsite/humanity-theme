@@ -55,7 +55,7 @@ registerPostVariation('post-grid', {
   innerBlocks: [
     [
       'core/post-template',
-      { className: 'grid grid-3' },
+      { className: 'grid' },
       [
         [
           'core/group',
