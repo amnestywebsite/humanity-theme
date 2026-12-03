@@ -18,7 +18,7 @@ const registerPostVariation = (slug, settings) =>
         author: '',
         search: '',
         exclude: [],
-        sticky: '',
+        sticky: 'ignore',
         inherit: false,
       },
     },
