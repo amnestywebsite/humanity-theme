@@ -15,6 +15,7 @@ if ( ! function_exists( 'amnesty_core_register_pattern_category' ) ) {
 		register_block_pattern_category( 'humanity-actions', [ 'label' => __( 'Actions', 'amnesty' ) ] );
 		register_block_pattern_category( 'humanity-media', [ 'label' => __( 'Media', 'amnesty' ) ] );
 		register_block_pattern_category( 'humanity-templates', [ 'label' => __( 'Templates', 'amnesty' ) ] );
+		register_block_pattern_category( 'humanity-lists', [ 'label' => __( 'Lists', 'amnesty' ) ] );
 
 		// layouts
 		register_block_pattern_category( 'humanity-two-column', [ 'label' => __( 'Two Column', 'amnesty' ) ] );
