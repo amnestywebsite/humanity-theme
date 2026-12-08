@@ -1,7 +1,6 @@
 import classnames from 'classnames';
 
 const { InnerBlocks } = wp.blockEditor;
-const { omit } = lodash;
 
 const blockAttributes = {
   backgroundColor: {
@@ -25,8 +24,17 @@ const blockAttributes = {
   },
 };
 
+const v1Attributes = (() => {
+  const attrs = {
+    ...blockAttributes,
+  };
+
+  delete attrs.dividerIcon;
+  return attrs;
+})();
+
 const v1 = {
-  attributes: omit(blockAttributes, ['dividerIcon']),
+  attributes: v1Attributes,
   save({ attributes, className }) {
     const { quantity, orientation = 'horizontal', backgroundColor, hideLines } = attributes;
     const classes = classnames(

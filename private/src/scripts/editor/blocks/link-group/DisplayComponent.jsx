@@ -1,6 +1,6 @@
 import classnames from 'classnames';
 
-const { isEqual, isObject } = lodash;
+const { isEqual } = lodash;
 const { BlockAlignmentToolbar, BlockControls, RichText, URLInputButton } = wp.blockEditor;
 const { Button, CheckboxControl } = wp.components;
 const { Component, Fragment } = wp.element;
@@ -13,7 +13,7 @@ const randId = () =>
   Math.random()
     .toString(36)
     .replace(/[^a-z]+/g, '')
-    .substr(2, 10);
+    .substring(2, 10);
 
 class DisplayComponent extends Component {
   state = {};
@@ -75,7 +75,7 @@ class DisplayComponent extends Component {
     const { attributes, setAttributes } = this.props;
     const { items } = attributes;
 
-    if (!isObject(items[index])) {
+    if (!(items[index] instanceof Object)) {
       items[index] = DisplayComponent.newItem();
     }
 

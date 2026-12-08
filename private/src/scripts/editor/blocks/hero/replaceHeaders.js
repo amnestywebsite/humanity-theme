@@ -1,4 +1,3 @@
-const { omit } = lodash;
 const { createBlock } = wp.blocks;
 const { __, sprintf } = wp.i18n;
 
@@ -102,11 +101,13 @@ window.addEventListener('load', () => {
   getBlocksByClientId(blocks).forEach((block) => {
     // Create new attributes for the hero block
     const newAttributes = {
-      ...omit(block.attributes, ['alignment', 'background']),
+      ...block.attributes,
       align: block.attributes.alignment,
       ...getOldHeroBlockAttributes(block.name === 'amnesty-core/block-hero'),
       background: block.attributes.background || 'dark',
     };
+
+    delete newAttributes.alignment;
 
     // Replace header block with hero block
     replaceBlocks(

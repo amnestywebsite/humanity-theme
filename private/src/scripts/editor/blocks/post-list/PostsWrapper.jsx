@@ -20,8 +20,6 @@ const { Component } = wp.element;
 const { applyFilters } = wp.hooks;
 const { __ } = wp.i18n;
 
-const { has } = lodash;
-
 const PostsWrapper = createHigherOrderComponent((BlockEdit) => {
   const createRange = (min, max) => (num) => Math.max(min, Math.min(max, num));
 
@@ -141,12 +139,12 @@ const PostsWrapper = createHigherOrderComponent((BlockEdit) => {
         },
       ];
 
-      if (has(attributes, 'extraStyleOptions')) {
+      if (Object.hasOwn(attributes, 'extraStyleOptions')) {
         defaultStyleOptions = attributes.extraStyleOptions;
         setAttributes({ style: defaultStyleOptions[0].value });
       }
 
-      if (has(attributes, 'displayTypes')) {
+      if (Object.hasOwn(attributes, 'displayTypes')) {
         defaultDisplayTypes = attributes.displayTypes;
 
         if (defaultDisplayTypes[0].value === attributes.type) {
@@ -156,7 +154,7 @@ const PostsWrapper = createHigherOrderComponent((BlockEdit) => {
         }
       }
 
-      if (has(attributes, 'postTypes')) {
+      if (Object.hasOwn(attributes, 'postTypes')) {
         postTypeOveride = attributes.postTypes;
       }
 

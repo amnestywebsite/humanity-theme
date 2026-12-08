@@ -1,4 +1,3 @@
-const { filter, has, head, map } = lodash;
 const { apiFetch } = wp;
 const { BlockAlignmentToolbar, BlockControls, InspectorControls, RichText } = wp.blockEditor;
 const { PanelBody, SelectControl } = wp.components;
@@ -13,7 +12,7 @@ const groupTerms = (terms) => {
     .filter(({ type }) => !type || type === 'default')
     .forEach((term) => {
       const char = term.name.charAt(0).toUpperCase();
-      if (!has(grouped, char)) {
+      if (!Object.hasOwn(grouped, char)) {
         grouped[char] = [];
       }
       grouped[char].push(term);
@@ -42,9 +41,9 @@ export default class DisplayComponent extends Component {
     const { taxonomy } = this.props.attributes;
 
     apiFetch({ path: '/wp/v2/taxonomies/' }).then((rawTaxonomies) => {
-      const taxonomies = filter(rawTaxonomies, (t) => t.amnesty);
-      const current = head(filter(taxonomies, (t) => t.slug === taxonomy));
-      const options = map(taxonomies, (tax) => ({ label: tax.name, value: tax.slug }));
+      const taxonomies = rawTaxonomies.filter((t) => t.amnesty);
+      const [current] = taxonomies.filter((t) => t.slug === taxonomy);
+      const options = taxonomies.map((tax) => ({ label: tax.name, value: tax.slug }));
 
       this.setState({ current, options, taxonomies });
     });
@@ -60,7 +59,8 @@ export default class DisplayComponent extends Component {
     }
 
     if (prevTax !== nextTax) {
-      this.setState({ current: head(filter(taxonomies, (t) => t.slug === nextTax)) });
+      const [newCurrent] = taxonomies.filter((t) => t.slug === nextTax);
+      this.setState({ current: newCurrent });
     }
 
     if (prevState.current !== current) {

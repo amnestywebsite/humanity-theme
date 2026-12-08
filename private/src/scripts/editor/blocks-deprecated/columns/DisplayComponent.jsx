@@ -1,7 +1,6 @@
 import classNames from 'classnames';
 import layouts from './layouts';
 
-const { times } = lodash;
 const { InspectorControls, InnerBlocks } = wp.blockEditor;
 const { PanelBody, SelectControl } = wp.components;
 const { Component, Fragment } = wp.element;
@@ -19,9 +18,13 @@ class DisplayComponent extends Component {
 
     const layoutKey = attributes.layout || '1/2|1/2';
 
-    const currentTemplate = times(layouts[layoutKey].columns, () => [
-      'amnesty-core/block-row-column',
-    ]);
+    const currentTemplate = Array
+      .from({
+        length: layouts[layoutKey].columns,
+      })
+      .map(() => [
+        'amnesty-core/block-row-column',
+      ]);
 
     return (
       <Fragment>

@@ -2,7 +2,6 @@ import classnames from 'classnames';
 import PostMediaSelector from '../../components/PostMediaSelector.jsx';
 import { randId } from '../utils';
 
-const { map, omit } = lodash;
 const { InspectorControls, RichText, URLInputButton } = wp.blockEditor;
 const { Button, PanelBody, SelectControl, TextControl, ToggleControl, TextareaControl } =
   wp.components;
@@ -120,20 +119,22 @@ class DisplayComponent extends Component {
     (index) =>
     ({ id: imageId = false, source_url: imageUrl = false, media_details: { sizes } = {} } = {}) => {
       this.setState({ sizes: { ...this.state.sizes, [imageId]: sizes } });
-      const removeSizes = (obj) => omit(obj, 'sizes');
       this.props.setAttributes({
-        slides: map(
-          [
-            ...this.props.attributes.slides.slice(0, Math.max(0, index)),
-            {
-              ...this.props.attributes.slides[index],
-              imageId,
-              imageUrl,
-            },
-            ...this.props.attributes.slides.slice(index + 1, this.props.attributes.slides.length),
-          ],
-          removeSizes,
-        ),
+        slides: [
+          ...this.props.attributes.slides.slice(0, Math.max(0, index)),
+          {
+            ...this.props.attributes.slides[index],
+            imageId,
+            imageUrl,
+          },
+          ...this.props.attributes.slides.slice(index + 1, this.props.attributes.slides.length),
+        ].map((item) => {
+          const newItem = {
+            ...item,
+          };
+          delete newItem.sizes;
+          return newItem;
+        }),
       });
     };
 

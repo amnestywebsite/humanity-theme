@@ -1,7 +1,5 @@
 import { inputsToObject, objectToQueryString, queryStringToObject } from '../utils/url';
 
-const { merge } = lodash;
-
 const handleFilterSubmit = (event) => {
   event.preventDefault();
 
@@ -10,7 +8,11 @@ const handleFilterSubmit = (event) => {
   const request = inputsToObject(inputs);
   const { search } = window.location;
 
-  const params = merge(queryStringToObject(queryString), queryStringToObject(search), request);
+  const params = {
+    ...queryStringToObject(queryString),
+    ...queryStringToObject(search),
+    request,
+  };
 
   window.location = [formTarget, objectToQueryString(params)].filter(Boolean).join('?');
 };

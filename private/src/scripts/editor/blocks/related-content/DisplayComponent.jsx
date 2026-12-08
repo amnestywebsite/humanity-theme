@@ -1,6 +1,7 @@
 import { getFeaturedImage } from './utils';
 import pin from './icon.jsx';
 
+const { isEqual } = lodash;
 const { Placeholder, Spinner } = wp.components;
 const { compose, withInstanceId } = wp.compose;
 const { withDispatch, withSelect } = wp.data;
@@ -88,7 +89,7 @@ class DisplayComponent extends wp.element.Component {
   }
 
   componentDidUpdate(prevProps) {
-    if (lodash.isEqual(prevProps.taxonomies, this.props.taxonomies)) {
+    if (isEqual(prevProps.taxonomies, this.props.taxonomies)) {
       return;
     }
 

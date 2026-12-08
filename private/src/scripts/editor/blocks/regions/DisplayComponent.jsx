@@ -1,6 +1,5 @@
 import classnames from 'classnames';
 
-const { each, filter, head, isEmpty, map } = lodash;
 const { apiFetch } = wp;
 const { BlockAlignmentToolbar, BlockControls, InspectorControls, RichText } = wp.blockEditor;
 const { PanelBody, RangeControl, SelectControl, ToggleControl } = wp.components;
@@ -20,9 +19,9 @@ const List = ({ terms = [], depth = 0, maxDepth }) => (
 );
 
 const unflatten = (list, parent = { id: 0 }, tree = []) => {
-  const children = filter(list, (item) => item.parent === parent.id);
+  const children = list.filter((item) => item.parent === parent.id);
 
-  if (!isEmpty(children)) {
+  if (children?.length || children?.size) {
     if (parent.id === 0) {
       // eslint-disable-next-line no-param-reassign
       tree = children;
@@ -31,7 +30,7 @@ const unflatten = (list, parent = { id: 0 }, tree = []) => {
       parent.children = children;
     }
 
-    each(children, (item) => unflatten(list, item));
+    children.map((item) => unflatten(list, item));
   }
 
   return tree;
@@ -50,9 +49,9 @@ export default class DisplayComponent extends Component {
     const { taxonomy } = this.props.attributes;
 
     apiFetch({ path: '/wp/v2/taxonomies/' }).then((rawTaxonomies) => {
-      const taxonomies = filter(rawTaxonomies, (t) => t.amnesty);
-      const current = head(filter(taxonomies, (t) => t.slug === taxonomy));
-      const options = map(taxonomies, (tax) => ({ label: tax.name, value: tax.slug }));
+      const taxonomies = rawTaxonomies.filter((t) => t.amnesty);
+      const [current] = taxonomies.filter((t) => t.slug === taxonomy);
+      const options = taxonomies.map((tax) => ({ label: tax.name, value: tax.slug }));
       this.setState({ current, options, taxonomies });
     });
   }
@@ -70,7 +69,7 @@ export default class DisplayComponent extends Component {
     }
 
     if (prevTax !== nextTax) {
-      const currentTax = head(filter(taxonomies, (t) => t.slug === nextTax));
+      const [currentTax] = taxonomies.filter((t) => t.slug === nextTax);
       this.setState({ current: currentTax });
       if (currentTax.hierarchical === false) {
         this.props.setAttributes({ depth: 0 });

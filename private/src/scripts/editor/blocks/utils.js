@@ -1,7 +1,5 @@
 import { sanitizeUrl } from '@braintree/sanitize-url';
 
-const { isUndefined } = lodash;
-
 /**
  * Simply compares two string version values.
  *
@@ -53,7 +51,7 @@ export const versionCompare = (left, right) => {
  * @return {Boolean}
  */
 export const validateBool = (val) => {
-  if (isUndefined(val)) {
+  if (val === undefined) {
     return false;
   }
 

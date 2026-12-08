@@ -1,7 +1,6 @@
 import DisplayComponent from './DisplayComponent.jsx';
 import deprecated from './deprecated.jsx';
 
-const { assign, omit } = lodash;
 const { registerBlockType } = wp.blocks;
 const { __ } = wp.i18n;
 
@@ -30,7 +29,10 @@ const blockAttributes = {
   link: {
     type: 'string',
   },
-  buttonBackground: {
+  linkText: {
+    type: 'string',
+  },
+  largeImageURL: {
     type: 'string',
   },
 };
@@ -46,14 +48,7 @@ registerBlockType('amnesty-core/action-block', {
     className: false,
     align: true,
   },
-  attributes: assign({}, omit(blockAttributes, 'buttonBackground'), {
-    linkText: {
-      type: 'string',
-    },
-    largeImageURL: {
-      type: 'string',
-    },
-  }),
+  attributes: blockAttributes,
 
   deprecated,
   edit: DisplayComponent,

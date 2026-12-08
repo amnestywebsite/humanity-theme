@@ -1,7 +1,6 @@
 import PostListEdit from './PostListEdit.jsx';
 import PostsWrapper from './PostsWrapper.jsx';
 
-const { assign } = lodash;
 const { registerBlockType } = wp.blocks;
 const { __ } = wp.i18n;
 
@@ -87,11 +86,16 @@ registerBlockType('amnesty-core/block-list', {
           return attributes;
         }
 
-        let { category } = attributes;
+        const category = JSON.stringify(
+          [
+            JSON.parse(attributes.category),
+          ],
+        );
 
-        category = JSON.stringify([JSON.parse(category)]);
-
-        return assign({}, attributes, { category });
+        return {
+          ...attributes,
+          category,
+        };
       },
     },
   ],

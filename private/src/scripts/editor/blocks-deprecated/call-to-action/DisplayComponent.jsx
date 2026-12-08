@@ -1,6 +1,5 @@
 import classnames from 'classnames';
 
-const { isUndefined } = lodash;
 const { InnerBlocks, InspectorControls, RichText } = wp.blockEditor;
 const { PanelBody, SelectControl } = wp.components;
 const { Component, Fragment } = wp.element;
@@ -16,7 +15,7 @@ const ALLOWED_BLOCKS = [
 
 // type is undef for old versions of block
 const getTemplate = (type) => {
-  if (isUndefined(type)) {
+  if (type === undefined) {
     return [['amnesty-core/block-button']];
   }
 

@@ -7,7 +7,6 @@ import memoize from 'memize';
 /**
  * WordPress
  */
-const { times } = lodash;
 const { InnerBlocks, InspectorControls } = wp.blockEditor;
 const { PanelBody, RangeControl, SelectControl, ToggleControl } = wp.components;
 const { Component, Fragment } = wp.element;
@@ -19,7 +18,9 @@ const { __ } = wp.i18n;
 // blocks allowed to be contained within the repeatable block
 const ALLOWED_BLOCKS = ['amnesty-core/links-with-icons'];
 // Returns the layouts configuration for a given number of repeats.
-const getLayoutTemplate = memoize((blocks) => times(blocks, () => ALLOWED_BLOCKS));
+const getLayoutTemplate = memoize((quantity) => {
+  return Array.from({ length: quantity }).map(() => ALLOWED_BLOCKS);
+});
 export default class DisplayComponent extends Component {
   render = () => {
     const { attributes, setAttributes } = this.props;

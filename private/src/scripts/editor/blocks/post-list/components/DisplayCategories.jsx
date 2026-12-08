@@ -2,7 +2,6 @@ import LinkList from './display/LinkList.jsx';
 import GridItem from './display/GridItem.jsx';
 import PetitionItem from './display/PetitionItem.jsx';
 
-const { difference, isString } = lodash;
 const { Component } = wp.element;
 const { __ } = wp.i18n;
 
@@ -18,7 +17,7 @@ class DisplayCategories extends Component {
   static normaliseCategory = (category = '[]') => {
     let normal = category;
 
-    if (isString(normal)) {
+    if (typeof normal === 'string') {
       normal = JSON.parse(normal);
     }
 
@@ -27,7 +26,7 @@ class DisplayCategories extends Component {
     }
 
     normal = normal.map((val) => {
-      if (isString(val)) {
+      if (typeof val === 'string') {
         return JSON.parse(val);
       }
 
@@ -61,7 +60,7 @@ class DisplayCategories extends Component {
       const aKeys = Object.keys(a);
       const bKeys = Object.keys(b);
 
-      if (difference(aKeys, bKeys).length > 0) {
+      if (aKeys.filter((k) => !bKeys.includes(k)).length > 0) {
         propsAreEquivalent = false;
         return;
       }
@@ -142,12 +141,12 @@ class DisplayCategories extends Component {
       let featuredImage = false;
 
       if (resp.featured_media || resp.featured_media > 0) {
-        const { get } = lodash;
-        featuredImage =
-          get(
-            resp,
-            '_embedded["wp:featuredmedia"][0].media_details.sizes["post-half@2x"].source_url',
-          ) || get(resp, '_embedded["wp:featuredmedia"][0].source_url', false);
+        // eslint-disable-next-line no-underscore-dangle
+        const firstFeature = resp?._embedded?.['wp:featuredmedia']?.[0];
+        const halfSize = firstFeature?.media_details?.sizes?.['post-half@2x']?.source_url;
+        const fullSize = firstFeature?.source_url;
+
+        featuredImage = halfSize || fullSize || false;
       }
 
       let excerpt = DisplayCategories.strip(resp.excerpt.rendered);

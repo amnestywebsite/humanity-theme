@@ -1,6 +1,6 @@
 import classnames from 'classnames';
 
-const { every, pick } = lodash;
+const { every } = lodash;
 const {
   BlockAlignmentToolbar,
   BlockControls,
@@ -67,7 +67,12 @@ class DisplayComponent extends Component {
 
     dispatch('core/notices').removeNotice(MESSAGES.uploadError);
 
-    setAttributes({ files: media.map((m) => pick(m, ['id', 'title'])) });
+    setAttributes({
+      files: media.map((m) => {
+        const { id, title } = m;
+        return { id, title };
+      }),
+    });
 
     this.setState({
       postupload,

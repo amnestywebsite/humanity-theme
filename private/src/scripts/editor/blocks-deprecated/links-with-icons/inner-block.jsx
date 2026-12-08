@@ -12,7 +12,6 @@ import BlockSave, { saveVersionOne } from './InnerSaveComponent.jsx';
 /**
  * WordPress
  */
-const { assign } = lodash;
 const { RichText } = wp.blockEditor;
 const { registerBlockType } = wp.blocks;
 const { Fragment } = wp.element;
@@ -79,7 +78,8 @@ registerBlockType('amnesty-core/links-with-icons', {
     className: false,
     defaultStylePicker: false,
   },
-  attributes: assign({}, blockAttributes, {
+  attributes: {
+    ...blockAttributes,
     uncredited: {
       type: 'boolean',
       default: false,
@@ -96,14 +96,15 @@ registerBlockType('amnesty-core/links-with-icons', {
       type: 'string',
       default: 'white',
     },
-  }),
+  },
 
   deprecated: [
     {
       supports: {
         className: false,
       },
-      attributes: assign({}, blockAttributes, {
+      attributes: {
+        ...blockAttributes,
         uncredited: {
           type: 'boolean',
           default: false,
@@ -120,7 +121,7 @@ registerBlockType('amnesty-core/links-with-icons', {
           type: 'string',
           default: 'white',
         },
-      }),
+      },
       save: saveVersionOne,
     },
     {
@@ -191,12 +192,13 @@ registerBlockType('amnesty-core/links-with-icons', {
       },
     },
     {
-      attributes: assign({}, blockAttributes, {
+      attributes: {
+        ...blockAttributes,
         uncredited: {
           type: 'boolean',
           default: false,
         },
-      }),
+      },
       save({ attributes }) {
         const {
           style = 'icon',
@@ -256,7 +258,8 @@ registerBlockType('amnesty-core/links-with-icons', {
         );
       },
       migrate(attributes) {
-        return assign({}, attributes, {
+        return {
+          ...attributes,
           imageData: {
             full: {
               url: attributes.imageURL,
@@ -271,7 +274,7 @@ registerBlockType('amnesty-core/links-with-icons', {
               url: attributes.imageURL,
             },
           },
-        });
+        };
       },
     },
   ],

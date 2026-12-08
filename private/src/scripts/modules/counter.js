@@ -1,9 +1,8 @@
-const { isInteger } = lodash;
 const { currentLocale = 'en-GB', enforceGroupingSeparators } = window.amnestyCoreI18n;
 
 // ensure value is an int
 const toRawNumber = (value = '0') => {
-  if (isInteger(value)) {
+  if (Number.isInteger(value)) {
     return value;
   }
 

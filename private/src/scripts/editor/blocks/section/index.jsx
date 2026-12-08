@@ -1,7 +1,6 @@
 import DisplayComponent from './DisplayComponent.jsx';
 import deprecated from './deprecated.jsx';
 
-const { assign } = lodash;
 const { InnerBlocks } = wp.blockEditor;
 const { registerBlockType } = wp.blocks;
 const { __ } = wp.i18n;
@@ -65,5 +64,5 @@ registerBlockType('amnesty-core/block-section', {
   deprecated,
 
   edit: DisplayComponent,
-  save: assign(() => <InnerBlocks.Content />, { displayName: 'SectionBlockSave' }),
+  save: Object.assign(() => <InnerBlocks.Content />, { displayName: 'SectionBlockSave' }),
 });

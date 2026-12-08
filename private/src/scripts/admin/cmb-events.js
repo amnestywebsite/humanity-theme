@@ -1,4 +1,3 @@
-const { isFunction } = lodash;
 const { applyFilters } = wp.hooks;
 
 let globalChangeEvent;
@@ -46,7 +45,7 @@ const handleChangeEvents = (event, $form) => {
 
   const cb = applyFilters(`amnesty.cmb2.change.${name}`, null, event, $form);
 
-  if (isFunction(cb)) {
+  if (typeof cb === 'function') {
     cb(event, $form);
   }
 

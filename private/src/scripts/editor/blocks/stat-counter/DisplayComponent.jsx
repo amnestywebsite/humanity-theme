@@ -1,6 +1,5 @@
 import classnames from 'classnames';
 
-const { isInteger } = lodash;
 const { BlockAlignmentToolbar, BlockControls, InspectorControls } = wp.blockEditor;
 const { Button, RangeControl, TextControl, ToolbarGroup, PanelBody } = wp.components;
 const { Component, Fragment } = wp.element;
@@ -8,7 +7,7 @@ const { __ } = wp.i18n;
 const { currentLocale = 'en-GB', enforceGroupingSeparators } = window.amnestyCoreI18n;
 
 const toRawNumber = (value = '0') => {
-  if (isInteger(value)) {
+  if (Number.isInteger(value)) {
     return value;
   }
 

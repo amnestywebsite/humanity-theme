@@ -1,6 +1,5 @@
 import { httpsOnly } from '../utils';
 
-const { delay } = lodash;
 const { Button, TextControl } = wp.components;
 const { Fragment, useState } = wp.element;
 const { __ } = wp.i18n;
@@ -24,7 +23,7 @@ const DisplayComponent = (props) => {
   const [isPreviewing, preview] = useState(false);
 
   if (isPreviewing && attributes.source) {
-    delay(loadScript, 1000);
+    setTimeout(loadScript, 1000);
     return (
       <div style={{ minHeight: '20px', border: '1px dashed' }}>
         <div className="flourish-embed" data-src={attributes.source}></div>

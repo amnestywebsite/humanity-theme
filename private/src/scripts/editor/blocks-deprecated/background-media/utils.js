@@ -1,5 +1,3 @@
-const { pick } = lodash;
-
 export const getUrlV2 = (image, size) => {
   // eslint-disable-next-line camelcase
   if (!image || !image?.media_details) {
@@ -43,12 +41,14 @@ export const getDimensionsV2 = (image, size) => {
 
   // eslint-disable-next-line camelcase
   if (sizes[size]) {
-    return pick(sizes[size], ['height', 'width']);
+    const { height, width } = sizes[size];
+    return { height, width };
   }
 
   // eslint-disable-next-line camelcase
   if (sizes.full) {
-    return pick(sizes.full, ['height', 'width']);
+    const { height, width } = sizes.full;
+    return { height, width };
   }
 
   return fallback;
@@ -141,7 +141,8 @@ export const getDimensions = (image, size) => {
   }
 
   const obj = image.sizes[size] || image.sizes.full || fallback;
-  return pick(obj, ['height', 'width']);
+  const { height, width } = obj;
+  return { height, width };
 };
 
 export const randId = () =>

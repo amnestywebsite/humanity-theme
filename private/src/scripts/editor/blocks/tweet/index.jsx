@@ -1,7 +1,6 @@
 import classnames from 'classnames';
 import DisplayComponent from './DisplayComponent.jsx';
 
-const { assign } = lodash;
 const { registerBlockType } = wp.blocks;
 const { __ } = wp.i18n;
 
@@ -30,7 +29,8 @@ registerBlockType('amnesty-core/tweet-block', {
   supports: {
     className: true,
   },
-  attributes: assign({}, blockAttributes, {
+  attributes: {
+    ...blockAttributes,
     alignment: {
       type: 'string',
       default: 'center',
@@ -39,7 +39,7 @@ registerBlockType('amnesty-core/tweet-block', {
       type: 'bool',
       default: false,
     },
-  }),
+  },
   styles: [
     // translators: [admin]
     { name: 'default', label: __('Default', 'amnesty'), isDefault: true },

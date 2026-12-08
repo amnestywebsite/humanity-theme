@@ -1,4 +1,3 @@
-const { assign } = lodash;
 const { addFilter } = wp.hooks;
 
 /**
@@ -9,10 +8,11 @@ addFilter('blocks.registerBlockType', 'amnesty-core', (settings, name) => {
     return settings;
   }
 
-  return assign({}, settings, {
+  return {
+    ...settings,
     supports: {
       ...settings.supports,
       anchor: true,
     },
-  });
+  };
 });

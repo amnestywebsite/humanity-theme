@@ -1,4 +1,3 @@
-const { omit } = lodash;
 const { registerBlockStyle } = wp.blocks;
 const { addFilter } = wp.hooks;
 const { _x } = wp.i18n;
@@ -11,7 +10,12 @@ addFilter('blocks.registerBlockType', 'amnesty-core', (settings, name) => {
     return settings;
   }
 
-  return omit(settings, ['styles']);
+  const newSettings = {
+    ...settings,
+  };
+
+  delete newSettings.styles;
+  return newSettings;
 });
 
 registerBlockStyle('core/button', {

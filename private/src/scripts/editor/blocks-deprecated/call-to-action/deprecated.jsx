@@ -1,6 +1,6 @@
 import classnames from 'classnames';
 
-const { assign, isEmpty, omit } = lodash;
+const { isEmpty } = lodash;
 const { InnerBlocks, RichText } = wp.blockEditor;
 const { createBlock } = wp.blocks;
 
@@ -36,14 +36,15 @@ const v4 = {
     className: false,
     multiple: true,
   },
-  attributes: assign({}, blockAttributes, {
+  attributes: {
+    ...blockAttributes,
     preheading: {
       type: 'string',
     },
     content: {
       type: 'string',
     },
-  }),
+  },
   save: ({ attributes }) => {
     const { background = false, preheading, title, content } = attributes;
     const divClasses = classnames('callToAction', { [`callToAction--${background}`]: background });
@@ -67,12 +68,9 @@ const v4 = {
   },
 };
 
-const v3 = {
-  supports: {
-    className: false,
-    multiple: true,
-  },
-  attributes: assign({}, omit(blockAttributes, 'actionType'), {
+const v3Attributes = (() => {
+  const attrs = {
+    ...blockAttributes,
     preheading: {
       type: 'string',
     },
@@ -82,7 +80,18 @@ const v3 = {
     ctaText: {
       type: 'string',
     },
-  }),
+  };
+
+  delete attrs.actionType;
+  return attrs;
+})();
+
+const v3 = {
+  supports: {
+    className: false,
+    multiple: true,
+  },
+  attributes: v3Attributes,
   save({ attributes }) {
     const { background = false, preheading, title, content } = attributes;
     const divClasses = classnames('callToAction', {
@@ -106,12 +115,9 @@ const v3 = {
   },
 };
 
-const v2 = {
-  supports: {
-    className: false,
-    multiple: true,
-  },
-  attributes: assign({}, omit(blockAttributes, 'actionType'), {
+const v2Attributes = (() => {
+  const attrs = {
+    ...blockAttributes,
     preheading: {
       type: 'string',
     },
@@ -121,7 +127,18 @@ const v2 = {
     ctaText: {
       type: 'string',
     },
-  }),
+  };
+
+  delete attrs.actionType;
+  return attrs;
+})();
+
+const v2 = {
+  supports: {
+    className: false,
+    multiple: true,
+  },
+  attributes: v2Attributes,
   migrate: (attributes) => [
     attributes,
     [
@@ -170,12 +187,18 @@ const v2 = {
   },
 };
 
+const v1Attributes = (() => {
+  const attrs = { ...blockAttributes };
+  delete attrs.actionType;
+  return attrs;
+})();
+
 const v1 = {
   supports: {
     className: false,
     multiple: true,
   },
-  attributes: omit(blockAttributes, 'actionType'),
+  attributes: v1Attributes,
   save: ({ attributes }) => {
     const {
       background = false,

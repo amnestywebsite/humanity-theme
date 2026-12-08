@@ -1,7 +1,6 @@
 import classnames from 'classnames';
 import { getSaveCss } from '../utils';
 
-const { assign, isObject, isString } = lodash;
 const { InnerBlocks } = wp.editor;
 const { Fragment } = wp.element;
 
@@ -48,12 +47,12 @@ const v4 = {
     },
   },
   migrate(attributes, innerBlocks) {
-    if (isObject(attributes.image)) {
-      return [assign({}, attributes, { image: parseInt(attributes.image.id, 10) }), innerBlocks];
+    if (attributes.image instanceof Object) {
+      return [{ ...attributes, image: parseInt(attributes.image, 10) }, innerBlocks];
     }
 
-    if (isString(attributes.image) && attributes.image) {
-      return [assign({}, attributes, { image: parseInt(attributes.image, 10) }), innerBlocks];
+    if (typeof attributes.image === 'string' && attributes.image) {
+      return [{ ...attributes, image: parseInt(attributes.image, 10) }, innerBlocks];
     }
 
     return [attributes, innerBlocks];

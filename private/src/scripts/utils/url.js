@@ -1,5 +1,3 @@
-const { isObject } = window.lodash;
-
 /**
  * Convert a query string into an object
  *
@@ -41,7 +39,7 @@ export const objectToQueryString = (object) =>
         val = val.join(',');
       }
 
-      if (isObject(val)) {
+      if (val instanceof Object) {
         val = objectToQueryString(object);
       }
 

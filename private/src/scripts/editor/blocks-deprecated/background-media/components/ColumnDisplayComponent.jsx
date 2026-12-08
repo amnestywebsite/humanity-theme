@@ -1,7 +1,6 @@
 import classnames from 'classnames';
 import { getEditorCssV2, getDimensionsV2, getUrlV2, randId } from '../utils';
 
-const { isObject } = lodash;
 const { apiFetch } = wp;
 const {
   BlockAlignmentToolbar,
@@ -48,7 +47,7 @@ const DisplayComponent = (props) => {
       return;
     }
 
-    if (isObject(image)) {
+    if (image instanceof Object) {
       setAttributes({ image: image.id });
       return;
     }
@@ -152,7 +151,7 @@ const DisplayComponent = (props) => {
             <MediaUpload
               onSelect={(media) => setAttributes({ image: media.id })}
               allowedTypes={['image']}
-              value={isObject(image) ? image.id : image}
+              value={image?.id ?? image}
               render={({ open }) => (
                 <Button isPrimary onClick={open}>
                   {image

@@ -1,6 +1,5 @@
 import classnames from 'classnames';
 
-const { assign, omit } = lodash;
 const { __ } = wp.i18n;
 
 const blockAttributes = {
@@ -33,19 +32,27 @@ const blockAttributes = {
   },
 };
 
-const v4 = {
-  supports: {
-    className: false,
-    align: true,
-  },
-  attributes: assign({}, omit(blockAttributes, 'buttonBackground'), {
+const v4Attributes = (() => {
+  const attrs = {
+    ...blockAttributes,
     linkText: {
       type: 'string',
     },
     largeImageURL: {
       type: 'string',
     },
-  }),
+  };
+
+  delete attrs.buttonBackground;
+  return attrs;
+})();
+
+const v4 = {
+  supports: {
+    className: false,
+    align: true,
+  },
+  attributes: v4Attributes,
   save({ attributes }) {
     const {
       style = 'standard',

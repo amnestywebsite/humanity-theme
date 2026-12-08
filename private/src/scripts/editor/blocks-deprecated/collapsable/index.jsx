@@ -1,6 +1,5 @@
 import DisplayComponent from './DisplayComponent.jsx';
 
-const { assign } = lodash;
 const { InnerBlocks } = wp.blockEditor;
 const { registerBlockType, createBlock } = wp.blocks;
 const { __ } = wp.i18n;
@@ -58,5 +57,8 @@ registerBlockType('amnesty-core/collapsable', {
     ],
   },
   edit: DisplayComponent,
-  save: assign(() => <InnerBlocks.Content />, { displayName: 'CollapsableBlockSave' }),
+  save: Object.assign(
+    () => <InnerBlocks.Content />,
+    { displayName: 'CollapsableBlockSave' },
+  ),
 });

@@ -1,7 +1,6 @@
 import classnames from 'classnames';
 import DisplayComponent from './DisplayComponent.jsx';
 
-const { assign, isEmpty } = lodash;
 const { RichText } = wp.blockEditor;
 const { registerBlockType } = wp.blocks;
 const { __ } = wp.i18n;
@@ -30,18 +29,19 @@ registerBlockType('amnesty-core/block-button', {
     multiple: true,
     inserter: false,
   },
-  attributes: assign({}, blockAttributes, {
+  attributes: {
+    ...blockAttributes,
     ctaText: {
       type: 'string',
     },
-  }),
+  },
 
   edit: DisplayComponent,
 
   save: ({ attributes }) => {
     const { style = false, ctaLink, ctaText } = attributes;
 
-    if (isEmpty(ctaLink) || isEmpty(ctaText)) {
+    if (!ctaLink || !ctaText) {
       return null;
     }
 

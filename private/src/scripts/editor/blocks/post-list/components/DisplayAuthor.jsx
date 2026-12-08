@@ -2,7 +2,6 @@ import LinkList from './display/LinkList.jsx';
 import GridItem from './display/GridItem.jsx';
 import * as api from './post-selector/api';
 
-const { difference, isString } = lodash;
 const { Component } = wp.element;
 const { __ } = wp.i18n;
 
@@ -18,7 +17,7 @@ class DisplayAuthor extends Component {
   static normaliseAuthor = (author = '[]') => {
     let normal = author;
 
-    if (isString(normal)) {
+    if (typeof normal === 'string') {
       normal = JSON.parse(normal);
     }
 
@@ -27,7 +26,7 @@ class DisplayAuthor extends Component {
     }
 
     normal = normal.map((val) => {
-      if (isString(val)) {
+      if (typeof val === 'string') {
         return JSON.parse(val);
       }
 
@@ -63,7 +62,7 @@ class DisplayAuthor extends Component {
       const aKeys = Object.keys(a);
       const bKeys = Object.keys(b);
 
-      if (difference(aKeys, bKeys).length > 0) {
+      if (aKeys.filter((k) => !bKeys.includes(k)).length > 0) {
         propsAreEquivalent = false;
         return;
       }

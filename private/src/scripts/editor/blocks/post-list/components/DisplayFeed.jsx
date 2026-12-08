@@ -2,7 +2,6 @@ import LinkList from './display/LinkList.jsx';
 import GridItem from './display/GridItem.jsx';
 import PetitionItem from './display/PetitionItem.jsx';
 
-const { get, isString } = lodash;
 const { Component } = wp.element;
 const { __ } = wp.i18n;
 
@@ -18,7 +17,7 @@ class DisplayFeed extends Component {
   static normaliseCategory = (category = '[]') => {
     let normal = category;
 
-    if (isString(normal)) {
+    if (typeof normal === 'string') {
       normal = JSON.parse(normal);
     }
 
@@ -27,7 +26,7 @@ class DisplayFeed extends Component {
     }
 
     normal = normal.map((val) => {
-      if (isString(val)) {
+      if (typeof val === 'string') {
         return JSON.parse(val);
       }
 
@@ -93,7 +92,7 @@ class DisplayFeed extends Component {
       let featuredImage = false;
 
       sources.forEach((source) => {
-        featuredImage = featuredImage || get(resp, source, false);
+        featuredImage = featuredImage || (resp[source] || false);
       });
 
       let excerpt = DisplayFeed.strip(resp.excerpt.rendered);

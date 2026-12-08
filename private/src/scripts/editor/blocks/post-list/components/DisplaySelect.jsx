@@ -164,7 +164,6 @@ class DisplaySelect extends Component {
    */
   getPosts = (args = {}) => {
     const pageKey = this.state.filter ? false : this.state.type;
-    const { get } = lodash;
 
     const defaultArgs = {
       per_page: 10,
@@ -197,13 +196,14 @@ class DisplaySelect extends Component {
             };
           }
 
+          const firstFeature = resp?._embedded?.['wp:featuredmedia']?.[0];
+          const smallSize = firstFeature?.media_details?.sizes?.['logomark@2x']?.source_url;
+          const fullSize = firstFeature?.source_url;
+          const featuredImage = smallSize || fullSize || false;
+
           return {
             ...p,
-            featured_image:
-              get(
-                p,
-                '_embedded["wp:featuredmedia"][0].media_details.sizes["logomark@2x"].source_url',
-              ) || get(p, '_embedded["wp:featuredmedia"][0].source_url', false),
+            featured_image: featuredImage,
           };
         });
 
@@ -481,12 +481,11 @@ class DisplaySelect extends Component {
       let featuredImage = false;
 
       if (resp.featured_media || resp.featured_media > 0) {
-        const { get } = lodash;
-        featuredImage =
-          get(
-            resp,
-            '_embedded["wp:featuredmedia"][0].media_details.sizes["post-half@2x"].source_url',
-          ) || get(resp, '_embedded["wp:featuredmedia"][0].source_url', false);
+        const firstFeature = resp?._embedded?.['wp:featuredmedia']?.[0];
+        const halfSize = firstFeature?.media_details?.sizes?.['post-half@2x']?.source_url;
+        const fullSize = firstFeature?.source_url;
+
+        featuredImage = halfSize || fullSize || false;
       }
 
       let excerpt = DisplaySelect.strip(resp.excerpt.rendered);

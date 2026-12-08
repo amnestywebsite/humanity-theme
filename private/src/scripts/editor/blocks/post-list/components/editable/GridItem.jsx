@@ -1,7 +1,6 @@
 const { RichText, URLInputButton, MediaUpload } = wp.blockEditor;
 const { Button } = wp.components;
 const { __ } = wp.i18n;
-const { get } = lodash;
 
 const GridItem = (props) => (
   <article className="grid-item" style={{ backgroundImage: `url(${props.featured_image})` }}>
@@ -49,7 +48,7 @@ const GridItem = (props) => (
         onSelect={({ id, sizes, url }) =>
           props.updateMedia({
             featured_image_id: id,
-            featured_image: get(sizes, "['post-half@2x'].url", url),
+            featured_image: sizes?.['post-half@2x']?.url ?? url,
           })
         }
         value={props.featured_image_id}

@@ -1,6 +1,5 @@
 import classnames from 'classnames';
 
-const { assign } = lodash;
 const { InnerBlocks } = wp.blockEditor;
 
 const v3 = {
@@ -95,7 +94,7 @@ const v2 = {
       default: 'black',
     },
   },
-  save: assign(
+  save: Object.assign(
     ({ attributes }) => {
       const { minHeight, backgroundImage, backgroundImageHeight } = attributes;
 
@@ -149,7 +148,7 @@ const v1 = {
       type: 'string',
     },
   },
-  save: assign(
+  save: Object.assign(
     ({ attributes }) => (
       <section
         className={classnames({

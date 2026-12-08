@@ -2,7 +2,6 @@ import classnames from 'classnames';
 import memoize from 'memize';
 import './fact.jsx';
 
-const { times } = lodash;
 const { InnerBlocks, InspectorControls, RichText } = wp.blockEditor;
 const { registerBlockType } = wp.blocks;
 const { PanelBody, RangeControl, SelectControl } = wp.components;
@@ -10,7 +9,9 @@ const { Fragment } = wp.element;
 const { __ } = wp.i18n;
 
 const ALLOWED_BLOCKS = ['amnesty-core/key-fact'];
-const getLayoutTemplate = memoize((blocks) => times(blocks, () => ALLOWED_BLOCKS));
+const getLayoutTemplate = memoize((quantity) => {
+  return Array.from({ length: quantity }).map(() => ALLOWED_BLOCKS);
+});
 
 registerBlockType('amnesty-core/key-facts', {
   // translators: [admin]

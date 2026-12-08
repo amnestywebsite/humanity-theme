@@ -1,7 +1,5 @@
 import Cookies from 'js-cookie';
 
-const { delay } = lodash;
-
 let globalData;
 
 const hidePopIn = (element) => {
@@ -40,7 +38,7 @@ export default function popIn() {
     return;
   }
 
-  delay(showPopIn, 100, close);
+  setTimeout(() => showPopIn(close), 100);
 
   close.addEventListener('click', closePopIn);
   close.addEventListener('touchend', closePopIn);
