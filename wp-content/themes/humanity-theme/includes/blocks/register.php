@@ -11,6 +11,8 @@ if ( ! function_exists( 'register_block_type' ) ) {
 require_once __DIR__ . '/_deprecated/header/class-header-block-renderer.php';
 require_once __DIR__ . '/_deprecated/header/register.php';
 
+require_once __DIR__ . '/a-z/register.php';
+require_once __DIR__ . '/a-z/render.php';
 require_once __DIR__ . '/action/register.php';
 require_once __DIR__ . '/action/render.php';
 require_once __DIR__ . '/background-media/components/register.php';
@@ -86,6 +88,7 @@ if ( ! function_exists( 'amnesty_register_php_rendered_blocks' ) ) {
 	 * @return void
 	 */
 	function amnesty_register_php_rendered_blocks() {
+		register_a_z_block();
 		register_action_block();
 		register_background_media_block();
 		register_background_media_column_block();
