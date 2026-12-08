@@ -45,4 +45,33 @@ if (taxonomy) {
     ],
     isActive: (attributes) => attributes.className?.includes('wp-block-amnesty-core-regions'),
   });
+
+  registerBlockVariation('core/terms-query', {
+    name: 'amnesty/terms-a-z',
+    // translators: [admin]
+    title: __('Terms A-Z', 'amnesty'),
+    // translators: [admin]
+    description: __('An A-Z of terms, with a button for each letter.', 'amnesty'),
+    category: 'amnesty-core',
+    icon: 'editor-textcolor',
+    scope: ['inserter'],
+    attributes: {
+      tagName: 'section',
+      termQuery: {
+        perPage: 0,
+        taxonomy,
+        order: 'asc',
+        orderBy: 'name',
+        include: [],
+        hideEmpty: false,
+        showNested: true,
+        inherit: false,
+      },
+    },
+    innerBlocks: [
+      // translators: [admin]
+      ['core/heading', { level: 2, content: __('A-Z of Countries and Regions', 'amnesty') }],
+      ['amnesty-core/a-z', { types: ['default'] }],
+    ],
+  });
 }
