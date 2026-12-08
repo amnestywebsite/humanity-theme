@@ -48,3 +48,7 @@ $base-border-radius: 0 !default;
 
 /// Global border size.
 $base-border-size: 2px !default;
+
+/// Matches Query Loop items that are shown, skipping the hidden copy of the active post in the editor.
+/// @type String
+$grid-visible-item: ':not([style*="display: none"])' !default;
