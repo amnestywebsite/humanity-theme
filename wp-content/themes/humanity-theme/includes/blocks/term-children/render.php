@@ -33,11 +33,7 @@ if ( ! function_exists( 'amnesty_render_term_children_block' ) ) {
 			return '';
 		}
 
-		$types = $attributes['types'];
-
-		if ( $types && amnesty_get_taxonomy_slug( 'location' ) === $block->context['taxonomy'] ) {
-			$terms = array_filter( $terms, fn ( WP_Term $term ): bool => in_array( amnesty_get_location_type( $term ), $types, true ) );
-		}
+		$terms = amnesty_filter_terms_by_location_type( $terms, $block->context['taxonomy'], $attributes['types'] );
 
 		$items = '';
 
