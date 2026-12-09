@@ -74,6 +74,7 @@ const PostPicker = ({ attributes: { query }, setAttributes }) => {
               )
             }
             value={null}
+            className="amnesty-post-picker"
             options={(results || EMPTY)
               .filter((post) => !include.includes(post.id))
               .map((post) => ({
