@@ -2,14 +2,17 @@ const { omit } = lodash;
 const { __, sprintf } = wp.i18n;
 const { addFilter } = wp.hooks;
 const { createHigherOrderComponent, useDebounce } = wp.compose;
-const { useCallback, useState } = wp.element;
+const { useCallback, useMemo, useState } = wp.element;
 const { useSelect } = wp.data;
-const { store: coreStore } = wp.coreData;
+const { store: coreStore, useEntityRecords } = wp.coreData;
 const { InspectorControls } = wp.blockEditor;
 const { Button, ComboboxControl, Flex, FlexBlock, PanelBody } = wp.components;
 const { decodeEntities } = wp.htmlEntities;
 
 const MAX_POSTS = 100;
+const RECENT_POSTS = 10;
+const SEARCH_POSTS = 20;
+const FIELDS = 'id,title';
 const EMPTY = [];
 
 const move = (list, from, to) => {
@@ -22,37 +25,63 @@ const move = (list, from, to) => {
  * Sidebar panel for picking the posts a Query Loop shows, in order.
  */
 const PostPicker = ({ attributes: { query }, setAttributes }) => {
+  const [filter, setFilter] = useState('');
   const [search, setSearch] = useState('');
   const onSearch = useDebounce(setSearch, 300);
   const include = query.include || EMPTY;
+  const canAdd = include.length < MAX_POSTS;
+  const sortedIds = useMemo(() => [...include].sort((a, b) => a - b), [include]);
 
   const update = (ids) =>
     setAttributes({ query: ids.length ? { ...query, include: ids } : omit(query, ['include']) });
 
-  const { results, selected } = useSelect(
-    (select) => {
-      const { getEntityRecords } = select(coreStore);
-      const fields = { _fields: 'id,title' };
+  const filterPosts = (value) => {
+    setFilter(value);
 
-      return {
-        results: search
-          ? getEntityRecords('postType', query.postType, {
-              ...fields,
-              search,
-              search_columns: ['post_title'],
-              per_page: 20,
-            })
-          : EMPTY,
-        selected: include.length
-          ? getEntityRecords('postType', query.postType, {
-              ...fields,
-              include: [...include].sort((a, b) => a - b),
-              per_page: MAX_POSTS,
-            })
-          : EMPTY,
-      };
+    if (value) {
+      onSearch(value);
+    } else {
+      onSearch.cancel();
+      setSearch('');
+    }
+  };
+
+  const { records: results, hasResolved } = useEntityRecords(
+    'postType',
+    query.postType,
+    {
+      _fields: FIELDS,
+      exclude: sortedIds,
+      ...(search
+        ? { search, search_columns: ['post_title'], per_page: SEARCH_POSTS }
+        : { per_page: RECENT_POSTS }),
     },
-    [search, include, query.postType],
+    { enabled: canAdd },
+  );
+
+  const selected = useSelect(
+    (select) =>
+      sortedIds.length
+        ? select(coreStore).getEntityRecords('postType', query.postType, {
+            _fields: FIELDS,
+            include: sortedIds,
+            per_page: MAX_POSTS,
+          })
+        : EMPTY,
+    [sortedIds, query.postType],
+  );
+
+  const isLoading = !hasResolved || filter !== search;
+
+  const options = useMemo(
+    () =>
+      isLoading
+        ? EMPTY
+        : (results || EMPTY).map((post) => ({
+            value: String(post.id),
+            label: decodeEntities(post.title.rendered),
+          })),
+    [isLoading, results],
   );
 
   const titles = new Map(
@@ -62,7 +91,7 @@ const PostPicker = ({ attributes: { query }, setAttributes }) => {
   return (
     <InspectorControls>
       <PanelBody title={/* translators: [admin] */ __('Selected posts', 'amnesty')}>
-        {include.length < MAX_POSTS && (
+        {canAdd && (
           <ComboboxControl
             __next40pxDefaultSize
             __nextHasNoMarginBottom
@@ -75,14 +104,16 @@ const PostPicker = ({ attributes: { query }, setAttributes }) => {
             }
             value={null}
             className="amnesty-post-picker"
-            options={(results || EMPTY)
-              .filter((post) => !include.includes(post.id))
-              .map((post) => ({
-                value: String(post.id),
-                label: decodeEntities(post.title.rendered),
-              }))}
-            onFilterValueChange={onSearch}
-            onChange={(id) => id && update([...include, Number(id)])}
+            isLoading={isLoading}
+            options={options}
+            onFilterValueChange={filterPosts}
+            onChange={(id) => {
+              filterPosts('');
+
+              if (options.some((option) => option.value === id)) {
+                update([...include, Number(id)]);
+              }
+            }}
           />
         )}
         <Flex direction="column" gap={3} style={{ marginTop: '16px' }}>
