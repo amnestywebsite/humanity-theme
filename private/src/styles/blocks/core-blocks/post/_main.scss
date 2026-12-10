@@ -3,7 +3,11 @@
   background: var(--wp--preset--color--white);
 }
 
-.wp-block-post > .wp-block-group:not(.post--result) {
+.tax-location .wp-block-post {
+  min-height: unset;
+}
+
+.wp-block-post > .wp-block-group:not(.post--result, .linkList-item, .grid-item) {
   display: flex;
   flex-direction: column;
   min-height: 460px;

@@ -30,7 +30,18 @@ if ( ! function_exists( 'amnesty_admin_styles' ) ) {
 		$theme = wp_get_theme();
 
 		wp_enqueue_style( 'theme-admin', amnesty_asset_uri( 'styles' ) . '/admin.css', [], $theme->get( 'Version' ), 'all' );
-		wp_enqueue_script( 'theme-admin', amnesty_asset_uri( 'scripts' ) . '/admin.js', [ 'jquery-core', 'lodash' ], $theme->get( 'Version' ), true );
+
+		wp_enqueue_script(
+			'theme-admin',
+			amnesty_asset_uri( 'scripts' ) . '/admin.js',
+			[
+				'jquery-core',
+				'lodash',
+			],
+			$theme->get( 'Version' ),
+			true,
+		);
+
 		wp_add_inline_style( 'theme-admin', sprintf( ':root{--amnesty-icon-path:url("%s"),none}', esc_url( get_template_directory_uri() . '/assets/images/sprite.svg' ) ) );
 		wp_add_inline_style( 'theme-admin', '.nopad th,.nopad td{padding:0}' );
 

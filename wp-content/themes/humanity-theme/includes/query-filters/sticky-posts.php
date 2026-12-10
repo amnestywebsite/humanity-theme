@@ -64,7 +64,7 @@ if ( ! function_exists( 'amnesty_prepend_sticky_posts' ) ) {
 	 */
 	function amnesty_prepend_sticky_posts( array $posts, WP_Query $query ): array {
 		// we're only targeting the news index
-		if ( ! is_home() && ! $query->is_main_query() ) {
+		if ( ! is_home() || ! $query->is_main_query() ) {
 			return $posts;
 		}
 

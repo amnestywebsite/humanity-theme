@@ -143,13 +143,16 @@ require_once realpath( __DIR__ . '/includes/full-site-editing/blocks/register.ph
  * Theme core block modification includes
  */
 #region coreblocks
-require_once realpath( __DIR__ . '/includes/core-blocks/image/filters.php' );
 require_once realpath( __DIR__ . '/includes/core-blocks/button/styles.php' );
+require_once realpath( __DIR__ . '/includes/core-blocks/footnotes/attributes.php' );
+require_once realpath( __DIR__ . '/includes/core-blocks/image/filters.php' );
 require_once realpath( __DIR__ . '/includes/core-blocks/post-content/render.php' );
+require_once realpath( __DIR__ . '/includes/core-blocks/query/include.php' );
 require_once realpath( __DIR__ . '/includes/core-blocks/query/pagination/next.php' );
 require_once realpath( __DIR__ . '/includes/core-blocks/query/pagination/numbers.php' );
 require_once realpath( __DIR__ . '/includes/core-blocks/query/pagination/previous.php' );
 require_once realpath( __DIR__ . '/includes/core-blocks/social-icons/styles.php' );
+require_once realpath( __DIR__ . '/includes/core-blocks/footnotes/attributes.php' );
 #endregion coreblocks
 
 /**
@@ -263,7 +266,9 @@ require_once realpath( __DIR__ . '/includes/mlp/helpers.php' );
 require_once realpath( __DIR__ . '/includes/mlp/language-selector.php' );
 if ( is_multilingualpress_enabled() ) {
 	require_once realpath( __DIR__ . '/includes/mlp/polyfills.php' );
+	require_once realpath( __DIR__ . '/includes/mlp/block-media.php' );
 	require_once realpath( __DIR__ . '/includes/mlp/metadata.php' );
+	require_once realpath( __DIR__ . '/includes/mlp/featured-image.php' );
 	require_once realpath( __DIR__ . '/includes/mlp/rest-api.php' );
 	require_once realpath( __DIR__ . '/includes/mlp/scheduled-posts.php' );
 }
