@@ -61,8 +61,8 @@ class Get_Image_Data {
 	 * @return string
 	 */
 	public function metadata( bool $include_caption = true, bool $include_credit = true, string $type = 'image' ): string {
-		$caption = $this->caption();
-		$credit  = $this->credit();
+		$caption = apply_filters( 'amnesty_image_data_caption', $this->caption(), $this->image_id, $type, $this );
+		$credit  = apply_filters( 'amnesty_image_data_credit', $this->credit(), $this->image_id, $type, $this );
 
 		if ( ! $caption && ! $credit ) {
 			return '';
@@ -296,7 +296,7 @@ class Get_Image_Data {
 		}
 
 		$domain   = wp_parse_url( $this->image_src, PHP_URL_HOST );
-		$basepath = strstr( trim( wp_parse_url( $this->image_src, PHP_URL_PATH ), '/' ), '/', true );
+		$basepath = strstr( trim( (string) wp_parse_url( $this->image_src, PHP_URL_PATH ), '/' ), '/', true );
 
 		// get sites with a domain that matches the image URI's
 		$sites = array_filter(
@@ -339,7 +339,7 @@ class Get_Image_Data {
 		}
 
 		$domain   = wp_parse_url( $this->image_src, PHP_URL_HOST );
-		$basepath = strstr( trim( wp_parse_url( $this->image_src, PHP_URL_PATH ), '/' ), '/', true );
+		$basepath = strstr( trim( (string) wp_parse_url( $this->image_src, PHP_URL_PATH ), '/' ), '/', true );
 
 		// get sites with a domain that matches the image URI's
 		$sites = array_filter(
