@@ -1,0 +1,85 @@
+.wp-block-post-template.linkList > .wp-block-post,
+.wp-block-post-template.grid > .wp-block-post {
+  min-height: 0;
+  background: none;
+}
+
+.wp-block-post-template.grid > .wp-block-post {
+  margin-block: 0;
+}
+
+.linkList > .linkList-item + .linkList-item {
+  margin-top: 18px;
+}
+
+.linkList-item > :is(.wp-block-post-terms, p).linkList-itemMeta {
+  position: absolute;
+  margin: 0;
+}
+
+.linkList-item > .wp-block-post-title.linkList-itemTitle {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.grid-content > p.grid-itemMeta {
+  margin-block: 0;
+}
+
+:is(.linkList-item, .grid-content) > :is(.linkList-itemMeta, .linkList-itemTitle, .grid-itemMeta, .grid-itemTitle):empty:not(.block-editor-block-list__block) {
+  display: none;
+}
+
+.wp-block-group.grid-item {
+  height: 100%;
+  margin-top: 0;
+  isolation: isolate;
+}
+
+.grid-item > :is(.wp-block-post-featured-image, .wp-block-image) {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  margin: 0;
+}
+
+.grid-item > :is(.wp-block-post-featured-image, .wp-block-image) > div,
+.grid-item > :is(.wp-block-post-featured-image, .wp-block-image) img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wp-block-group.grid-item:has(> :is(.wp-block-post-featured-image, .wp-block-image) .image-copyright) {
+  padding-bottom: 32px;
+}
+
+.wp-block-post-terms:is(.linkList-itemMeta, .grid-itemMeta) a,
+.grid-item p.grid-itemMeta a,
+.single main :is(.linkList-item, .grid-content) p:is(.linkList-itemMeta, .grid-itemMeta) a {
+  text-decoration: none;
+}
+
+.wp-block-post-terms.linkList-itemMeta .wp-block-post-terms__separator,
+.wp-block-post-terms.linkList-itemMeta .wp-block-post-terms__separator ~ a,
+.wp-block-post-terms.grid-itemMeta .wp-block-post-terms__separator,
+.wp-block-post-terms.grid-itemMeta .wp-block-post-terms__separator ~ a {
+  display: none;
+}
+
+$grid-last-visible-item: ":nth-last-child(1 of #{$grid-visible-item})";
+
+.wp-block-post-template.grid:not(.is-layout-grid) {
+  @each $count in 1, 2, 3, 5, 6, 7 {
+    &:is(:has(> :nth-child(#{$count} of #{$grid-visible-item})#{$grid-last-visible-item})) {
+      @extend %grid-#{$count};
+    }
+  }
+
+  &:is(:has(> :nth-child(4n of #{$grid-visible-item})#{$grid-last-visible-item}, > :nth-child(9 of #{$grid-visible-item}))) {
+    @extend %grid-many;
+  }
+}
