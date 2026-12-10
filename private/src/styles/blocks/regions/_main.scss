@@ -55,13 +55,19 @@
   }
 }
 
-.wp-block-amnesty-core-regions .listItems > li > a {
+.wp-block-amnesty-core-regions .listItems > li > a,
+.wp-block-amnesty-core-regions .listItems > li > .wp-block-term-name a {
   font-family: var(--wp--preset--font-family--secondary);
   font-weight: bold;
 }
 
-.wp-block-amnesty-core-regions .has-children {
+.wp-block-amnesty-core-regions .has-children,
+.wp-block-amnesty-core-regions .listItems > li:has(> .children:not(:empty)) {
   margin-bottom: 24px;
+}
+
+.wp-block-amnesty-core-regions .wp-block-term-name {
+  margin: 0;
 }
 
 .wp-block-amnesty-core-regions .children {

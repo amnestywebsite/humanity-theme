@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "amnesty-core/a-z",
+  "title": "A-Z",
+  "category": "amnesty-core",
+  "description": "Group the terms by first letter, with a button for each letter.",
+  "textdomain": "amnesty",
+  "parent": ["core/terms-query"],
+  "allowedBlocks": ["core/term-template"],
+  "attributes": {
+    "types": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "usesContext": ["termQuery"],
+  "supports": {
+    "html": false
+  }
+}

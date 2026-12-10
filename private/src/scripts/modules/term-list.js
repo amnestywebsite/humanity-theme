@@ -7,16 +7,14 @@ const showCorrectList = (target) => {
   activeLetter.innerText = letter;
 
   Array.from(lists).forEach((list) => {
-    const display = list.dataset.key === letter ? 'flex' : 'none';
-    list.setAttribute('style', `display:${display}`);
+    list.style.setProperty('display', list.dataset.key === letter ? 'flex' : 'none');
   });
 };
 
 const handleBlockClickEvents = (event) => {
-  const { target } = event;
-  const { nodeName } = target;
+  const target = event.target.closest('.navigation button');
 
-  if (nodeName !== 'BUTTON') {
+  if (!target) {
     return;
   }
 
@@ -34,7 +32,9 @@ const handleBlockClickEvents = (event) => {
 };
 
 export default function init() {
-  const elements = document.querySelectorAll('.wp-block-amnesty-core-term-list');
+  const elements = document.querySelectorAll(
+    '.wp-block-amnesty-core-term-list, .wp-block-amnesty-core-a-z',
+  );
 
   if (!elements) {
     return;

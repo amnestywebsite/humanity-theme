@@ -582,6 +582,29 @@ if ( ! function_exists( 'amnesty_get_location_type' ) ) {
 	}
 }
 
+if ( ! function_exists( 'amnesty_filter_terms_by_location_type' ) ) {
+	/**
+	 * Limit a list of terms to certain location types
+	 *
+	 * Terms from other taxonomies, and any terms when no types are given, are returned unchanged.
+	 *
+	 * @package Amnesty
+	 *
+	 * @param array<int,WP_Term> $terms    the terms to filter
+	 * @param string             $taxonomy the taxonomy the terms belong to
+	 * @param array<int,string>  $types    the location types to keep
+	 *
+	 * @return array<int,WP_Term>
+	 */
+	function amnesty_filter_terms_by_location_type( array $terms, string $taxonomy, array $types ): array {
+		if ( ! $types || amnesty_get_taxonomy_slug( 'location' ) !== $taxonomy ) {
+			return $terms;
+		}
+
+		return array_filter( $terms, fn ( WP_Term $term ): bool => in_array( amnesty_get_location_type( $term ), $types, true ) );
+	}
+}
+
 if ( ! function_exists( 'amnesty_location_is_region' ) ) {
 	/**
 	 * Check whether a term has the "region" "type"

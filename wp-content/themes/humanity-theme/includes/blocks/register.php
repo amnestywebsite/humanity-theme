@@ -11,6 +11,8 @@ if ( ! function_exists( 'register_block_type' ) ) {
 require_once __DIR__ . '/_deprecated/header/class-header-block-renderer.php';
 require_once __DIR__ . '/_deprecated/header/register.php';
 
+require_once __DIR__ . '/a-z/register.php';
+require_once __DIR__ . '/a-z/render.php';
 require_once __DIR__ . '/action/register.php';
 require_once __DIR__ . '/action/render.php';
 require_once __DIR__ . '/banner/register.php';
@@ -66,6 +68,8 @@ require_once __DIR__ . '/slider/register.php';
 require_once __DIR__ . '/slider/render.php';
 require_once __DIR__ . '/stat-counter/register.php';
 require_once __DIR__ . '/stat-counter/render.php';
+require_once __DIR__ . '/term-children/register.php';
+require_once __DIR__ . '/term-children/render.php';
 require_once __DIR__ . '/term-list/register.php';
 require_once __DIR__ . '/term-list/render.php';
 require_once __DIR__ . '/tweet-action/register.php';
@@ -80,6 +84,7 @@ if ( ! function_exists( 'amnesty_register_php_rendered_blocks' ) ) {
 	 * @return void
 	 */
 	function amnesty_register_php_rendered_blocks() {
+		register_a_z_block();
 		register_action_block();
 		register_banner_block();
 		register_blockquote_block();
@@ -107,6 +112,7 @@ if ( ! function_exists( 'amnesty_register_php_rendered_blocks' ) ) {
 		register_slider_block();
 		register_stat_counter_block();
 		register_sutori_embed_block();
+		register_term_children_block();
 		register_term_list_block();
 		register_tickcounter_embed_block();
 		register_tweet_action_block();
