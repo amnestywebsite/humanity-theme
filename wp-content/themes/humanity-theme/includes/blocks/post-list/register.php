@@ -26,7 +26,7 @@ if ( ! function_exists( 'register_list_block' ) ) {
 						'default' => false,
 					],
 				],
-			] 
+			],
 		);
 	}
 }

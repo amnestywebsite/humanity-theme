@@ -12,7 +12,7 @@ const { Fill } = wp.components;
 const { useSelect } = wp.data;
 const { PostFeaturedImage, PostFeaturedImageCheck, store: editorStore } = wp.editor;
 
-export default function DefaultFills() {
+export default function PostFills() {
   const postType = useSelect((selector) => selector(editorStore).getCurrentPostType(), []);
 
   if (postType !== 'post') {

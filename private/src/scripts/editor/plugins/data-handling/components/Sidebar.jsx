@@ -47,7 +47,7 @@ export default function Sidebar({ postMeta: meta, editMeta }) {
     editMeta('_maximize_post_content')(!value);
   };
 
-  const showSidebarSelection = !sidebarContentChecked && !sidebarAreaChecked && options.length > 1;
+  const showSidebarSelection = sidebarContentChecked && sidebarAreaChecked && options.length > 1;
 
   return (
     <>

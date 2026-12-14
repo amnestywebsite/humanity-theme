@@ -1,3 +1,5 @@
+import './window';
+
 import ActionButton from './fills/ActionButton.jsx';
 import PostFills from './fills/PostFills.jsx';
 import DefaultFills from './fills/DefaultFills.jsx';
