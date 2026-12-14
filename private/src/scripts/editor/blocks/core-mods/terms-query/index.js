@@ -1,3 +1,4 @@
+import './background.jsx';
 import { azClassName, greyClassName, hasClass, listClassName } from './classes';
 
 const { registerBlockVariation } = wp.blocks;
