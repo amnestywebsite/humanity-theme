@@ -582,6 +582,47 @@ if ( ! function_exists( 'amnesty_get_location_type' ) ) {
 	}
 }
 
+if ( ! function_exists( 'amnesty_location_type_filter_applies' ) ) {
+	/**
+	 * Whether a location type filter changes which terms are listed
+	 *
+	 * It only applies to the location taxonomy, and only when types are given.
+	 *
+	 * @package Amnesty
+	 *
+	 * @param string            $taxonomy the taxonomy the terms belong to
+	 * @param array<int,string> $types    the location types to keep
+	 *
+	 * @return bool
+	 */
+	function amnesty_location_type_filter_applies( string $taxonomy, array $types ): bool {
+		return $types && amnesty_get_taxonomy_slug( 'location' ) === $taxonomy;
+	}
+}
+
+if ( ! function_exists( 'amnesty_filter_terms_by_location_type' ) ) {
+	/**
+	 * Limit a list of terms to certain location types
+	 *
+	 * Terms from other taxonomies, and any terms when no types are given, are returned unchanged.
+	 *
+	 * @package Amnesty
+	 *
+	 * @param array<int,WP_Term> $terms    the terms to filter
+	 * @param string             $taxonomy the taxonomy the terms belong to
+	 * @param array<int,string>  $types    the location types to keep
+	 *
+	 * @return array<int,WP_Term>
+	 */
+	function amnesty_filter_terms_by_location_type( array $terms, string $taxonomy, array $types ): array {
+		if ( ! amnesty_location_type_filter_applies( $taxonomy, $types ) ) {
+			return $terms;
+		}
+
+		return array_filter( $terms, fn ( WP_Term $term ): bool => in_array( amnesty_get_location_type( $term ), $types, true ) );
+	}
+}
+
 if ( ! function_exists( 'amnesty_location_is_region' ) ) {
 	/**
 	 * Check whether a term has the "region" "type"
@@ -954,6 +995,37 @@ if ( ! function_exists( 'amnesty_filter_object_taxonomies_callback' ) ) {
 	}
 }
 
+if ( ! function_exists( 'amnesty_get_term_initial_letter' ) ) {
+	/**
+	 * Get the letter a term is listed under in an A-Z, as ASCII
+	 *
+	 * @param WP_Term $term the term
+	 *
+	 * @return string
+	 */
+	function amnesty_get_term_initial_letter( WP_Term $term ): string {
+		$letter = remove_arabic_the( $term->name );
+		$letter = mb_substr( $letter, 0, 1, 'UTF-8' );
+		$letter = mb_strtoupper( $letter, 'UTF-8' );
+		$letter = remove_accents( $letter );
+
+		return remove_arabic_diacritics( $letter );
+	}
+}
+
+if ( ! function_exists( 'amnesty_get_term_sort_name' ) ) {
+	/**
+	 * Get the name a term is sorted by in an A-Z, with accents removed
+	 *
+	 * @param WP_Term $term the term
+	 *
+	 * @return string
+	 */
+	function amnesty_get_term_sort_name( WP_Term $term ): string {
+		return remove_accents( $term->name );
+	}
+}
+
 if ( ! function_exists( 'group_terms_by_initial_ascii_letter' ) ) {
 	/**
 	 * Group an array of taxonomy terms by their first letters as ASCII
@@ -966,12 +1038,7 @@ if ( ! function_exists( 'group_terms_by_initial_ascii_letter' ) ) {
 		$groups = [];
 
 		foreach ( $terms as $term ) {
-			$key = $term->name;
-			$key = remove_arabic_the( $key );
-			$key = mb_substr( $key, 0, 1, 'UTF-8' );
-			$key = mb_strtoupper( $key, 'UTF-8' );
-			$key = remove_accents( $key );
-			$key = remove_arabic_diacritics( $key );
+			$key = amnesty_get_term_initial_letter( $term );
 
 			if ( ! isset( $groups[ $key ] ) ) {
 				$groups[ $key ] = [];
