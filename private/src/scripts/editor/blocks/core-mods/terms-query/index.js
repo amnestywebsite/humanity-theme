@@ -1,7 +1,9 @@
+import { azClassName, greyClassName, hasClass, listClassName } from './classes';
+
 const { registerBlockVariation } = wp.blocks;
 const { __ } = wp.i18n;
 
-const className = 'wp-block-amnesty-core-regions has-very-light-gray-background-color';
+const className = `${listClassName} ${greyClassName}`;
 const taxonomy = window.aiSettings?.locationSlug;
 
 if (taxonomy) {
@@ -43,7 +45,7 @@ if (taxonomy) {
         ],
       ],
     ],
-    isActive: (attributes) => attributes.className?.includes('wp-block-amnesty-core-regions'),
+    isActive: (attributes) => hasClass(attributes.className, listClassName),
   });
 
   registerBlockVariation('core/terms-query', {
@@ -57,6 +59,7 @@ if (taxonomy) {
     scope: ['inserter'],
     attributes: {
       tagName: 'section',
+      className: azClassName,
       termQuery: {
         perPage: 0,
         taxonomy,
@@ -73,5 +76,6 @@ if (taxonomy) {
       ['core/heading', { level: 2, content: __('A-Z of Countries and Regions', 'amnesty') }],
       ['amnesty-core/a-z', { types: ['default'] }],
     ],
+    isActive: (attributes) => hasClass(attributes.className, azClassName),
   });
 }
