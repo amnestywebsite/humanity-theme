@@ -74,7 +74,7 @@ if ( ! function_exists( 'amnesty_render_a_z_block' ) ) {
 		$terms = amnesty_filter_terms_by_location_type( $terms, $args['taxonomy'], $attributes['types'] );
 		$terms = array_slice( $terms, 0, max( 0, (int) $block->context['termQuery']['perPage'] ) ?: null );
 
-		usort( $terms, fn ( WP_Term $a, WP_Term $b ): int => remove_accents( $a->name ) <=> remove_accents( $b->name ) );
+		usort( $terms, fn ( WP_Term $a, WP_Term $b ): int => amnesty_get_term_sort_name( $a ) <=> amnesty_get_term_sort_name( $b ) );
 
 		$groups = group_terms_by_initial_ascii_letter( $terms );
 

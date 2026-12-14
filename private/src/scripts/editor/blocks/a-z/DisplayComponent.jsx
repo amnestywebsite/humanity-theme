@@ -11,26 +11,6 @@ const template = [
 ];
 
 /**
- * Remove accents and Arabic diacritics from a string
- *
- * @param {string} value the string
- *
- * @returns {string}
- */
-const removeMarks = (value) =>
-  value.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, '');
-
-/**
- * Get the letter a term is listed under, the same as group_terms_by_initial_ascii_letter()
- *
- * @param {string} name the term name
- *
- * @returns {string}
- */
-const initialLetter = (name) =>
-  removeMarks((name.startsWith('ا') ? name.slice(2) : name).charAt(0).toUpperCase());
-
-/**
  * Compare two strings by code point, the same as PHP's <=> operator
  *
  * @param {string} a the first string
@@ -41,7 +21,7 @@ const initialLetter = (name) =>
 const compare = (a, b) => (a > b) - (a < b);
 
 /**
- * Group terms by first letter, sorted with accents ignored
+ * Group terms by first letter, sorted with accents ignored, using the letters and sort names from the a_z REST field
  *
  * @param {Array} terms the terms
  *
@@ -51,9 +31,9 @@ const groupTerms = (terms) => {
   const groups = {};
 
   [...terms]
-    .sort((a, b) => compare(removeMarks(a.name), removeMarks(b.name)))
+    .sort((a, b) => compare(a.a_z.sort, b.a_z.sort))
     .forEach((term) => {
-      const letter = initialLetter(term.name);
+      const { letter } = term.a_z;
       groups[letter] = groups[letter] || [];
       groups[letter].push(term);
     });
@@ -93,7 +73,7 @@ export default function DisplayComponent({ attributes, context, setAttributes })
         per_page: (!isFiltered && limit) || -1,
         order,
         orderby: orderBy,
-        _fields: 'id,name,type',
+        _fields: 'id,name,type,a_z',
       };
 
       if (hideEmpty) {

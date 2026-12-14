@@ -995,6 +995,37 @@ if ( ! function_exists( 'amnesty_filter_object_taxonomies_callback' ) ) {
 	}
 }
 
+if ( ! function_exists( 'amnesty_get_term_initial_letter' ) ) {
+	/**
+	 * Get the letter a term is listed under in an A-Z, as ASCII
+	 *
+	 * @param WP_Term $term the term
+	 *
+	 * @return string
+	 */
+	function amnesty_get_term_initial_letter( WP_Term $term ): string {
+		$letter = remove_arabic_the( $term->name );
+		$letter = mb_substr( $letter, 0, 1, 'UTF-8' );
+		$letter = mb_strtoupper( $letter, 'UTF-8' );
+		$letter = remove_accents( $letter );
+
+		return remove_arabic_diacritics( $letter );
+	}
+}
+
+if ( ! function_exists( 'amnesty_get_term_sort_name' ) ) {
+	/**
+	 * Get the name a term is sorted by in an A-Z, with accents removed
+	 *
+	 * @param WP_Term $term the term
+	 *
+	 * @return string
+	 */
+	function amnesty_get_term_sort_name( WP_Term $term ): string {
+		return remove_accents( $term->name );
+	}
+}
+
 if ( ! function_exists( 'group_terms_by_initial_ascii_letter' ) ) {
 	/**
 	 * Group an array of taxonomy terms by their first letters as ASCII
@@ -1007,12 +1038,7 @@ if ( ! function_exists( 'group_terms_by_initial_ascii_letter' ) ) {
 		$groups = [];
 
 		foreach ( $terms as $term ) {
-			$key = $term->name;
-			$key = remove_arabic_the( $key );
-			$key = mb_substr( $key, 0, 1, 'UTF-8' );
-			$key = mb_strtoupper( $key, 'UTF-8' );
-			$key = remove_accents( $key );
-			$key = remove_arabic_diacritics( $key );
+			$key = amnesty_get_term_initial_letter( $term );
 
 			if ( ! isset( $groups[ $key ] ) ) {
 				$groups[ $key ] = [];
