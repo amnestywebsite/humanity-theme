@@ -73,6 +73,8 @@ export default function DisplayComponent({ attributes, context, setAttributes })
   const { termQuery } = context;
   const { taxonomy, perPage, order, orderBy, include, hideEmpty, showNested } = termQuery || {};
   const isLocation = taxonomy === window.aiSettings?.locationSlug;
+  const isFiltered = isLocation && types.length > 0;
+  const limit = perPage > 0 ? perPage : undefined;
   const [selected, setSelected] = useState('');
 
   const terms = useSelect(
@@ -88,7 +90,7 @@ export default function DisplayComponent({ attributes, context, setAttributes })
       }
 
       const args = {
-        per_page: perPage || -1,
+        per_page: (!isFiltered && limit) || -1,
         order,
         orderby: orderBy,
         _fields: 'id,name,type',
@@ -106,12 +108,15 @@ export default function DisplayComponent({ attributes, context, setAttributes })
 
       return select(coreStore).getEntityRecords('taxonomy', taxonomy, args);
     },
-    [taxonomy, perPage, order, orderBy, include, hideEmpty, showNested],
+    [taxonomy, isFiltered, limit, order, orderBy, include, hideEmpty, showNested],
   );
 
   const groups = useMemo(
-    () => groupTerms((terms || []).filter((term) => !isLocation || hasLocationType(term, types))),
-    [terms, types, isLocation],
+    () =>
+      groupTerms(
+        (terms || []).filter((term) => !isLocation || hasLocationType(term, types)).slice(0, limit),
+      ),
+    [terms, types, isLocation, limit],
   );
   const letters = Object.keys(groups);
   const active = groups[selected] ? selected : letters[0];

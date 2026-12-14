@@ -582,6 +582,24 @@ if ( ! function_exists( 'amnesty_get_location_type' ) ) {
 	}
 }
 
+if ( ! function_exists( 'amnesty_location_type_filter_applies' ) ) {
+	/**
+	 * Whether a location type filter changes which terms are listed
+	 *
+	 * It only applies to the location taxonomy, and only when types are given.
+	 *
+	 * @package Amnesty
+	 *
+	 * @param string            $taxonomy the taxonomy the terms belong to
+	 * @param array<int,string> $types    the location types to keep
+	 *
+	 * @return bool
+	 */
+	function amnesty_location_type_filter_applies( string $taxonomy, array $types ): bool {
+		return $types && amnesty_get_taxonomy_slug( 'location' ) === $taxonomy;
+	}
+}
+
 if ( ! function_exists( 'amnesty_filter_terms_by_location_type' ) ) {
 	/**
 	 * Limit a list of terms to certain location types
@@ -597,7 +615,7 @@ if ( ! function_exists( 'amnesty_filter_terms_by_location_type' ) ) {
 	 * @return array<int,WP_Term>
 	 */
 	function amnesty_filter_terms_by_location_type( array $terms, string $taxonomy, array $types ): array {
-		if ( ! $types || amnesty_get_taxonomy_slug( 'location' ) !== $taxonomy ) {
+		if ( ! amnesty_location_type_filter_applies( $taxonomy, $types ) ) {
 			return $terms;
 		}
 

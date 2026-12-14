@@ -6,16 +6,18 @@ if ( ! function_exists( 'amnesty_a_z_block_query_args' ) ) {
 	/**
 	 * Convert the Terms Query block's query to get_terms() arguments, the same as the Term Template block
 	 *
+	 * When the location type filter applies, Max terms is left out, because it is applied after the filter.
+	 *
 	 * @package Amnesty\Blocks
 	 *
 	 * @param array<string,mixed> $query the Terms Query block's query
+	 * @param array<int,string>   $types the location types to list
 	 *
 	 * @return array<string,mixed>
 	 */
-	function amnesty_a_z_block_query_args( array $query ): array {
+	function amnesty_a_z_block_query_args( array $query, array $types ): array {
 		$args = [
 			'taxonomy'   => $query['taxonomy'],
-			'number'     => $query['perPage'],
 			'orderby'    => $query['orderBy'],
 			'order'      => $query['order'],
 			'hide_empty' => $query['hideEmpty'],
@@ -34,6 +36,8 @@ if ( ! function_exists( 'amnesty_a_z_block_query_args' ) ) {
 		} elseif ( is_taxonomy_hierarchical( $args['taxonomy'] ) && empty( $query['showNested'] ) ) {
 			$args['parent'] = 0;
 		}
+
+		$args['number'] = amnesty_location_type_filter_applies( $args['taxonomy'], $types ) ? 0 : max( 0, (int) $query['perPage'] );
 
 		return $args;
 	}
@@ -60,7 +64,7 @@ if ( ! function_exists( 'amnesty_render_a_z_block' ) ) {
 			return '';
 		}
 
-		$args  = amnesty_a_z_block_query_args( $block->context['termQuery'] );
+		$args  = amnesty_a_z_block_query_args( $block->context['termQuery'], $attributes['types'] );
 		$terms = get_terms( $args );
 
 		if ( is_wp_error( $terms ) ) {
@@ -68,6 +72,7 @@ if ( ! function_exists( 'amnesty_render_a_z_block' ) ) {
 		}
 
 		$terms = amnesty_filter_terms_by_location_type( $terms, $args['taxonomy'], $attributes['types'] );
+		$terms = array_slice( $terms, 0, max( 0, (int) $block->context['termQuery']['perPage'] ) ?: null );
 
 		usort( $terms, fn ( WP_Term $a, WP_Term $b ): int => remove_accents( $a->name ) <=> remove_accents( $b->name ) );
 
