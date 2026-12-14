@@ -1,35 +1,46 @@
-import Byline from '../components/Byline.jsx';
-import Excerpt from '../components/Excerpt.jsx';
-import FeatureOnTermArchive from '../components/FeatureOnTermArchive.jsx';
-import FeaturedImageMeta from '../components/FeaturedImageMeta.jsx';
-import PublishedDate from '../components/PublishedDate.jsx';
-import RelatedContent from '../components/RelatedContent.jsx';
-import ShareButtons from '../components/ShareButtons.jsx';
-import Spacer from '../components/Spacer.jsx';
-import UpdatedDate from '../components/UpdatedDate.jsx';
-
 const { Fill } = wp.components;
 const { useSelect } = wp.data;
 const { PostFeaturedImage, PostFeaturedImageCheck, store: editorStore } = wp.editor;
 
-export default function DefaultFills() {
+const requiredComponents = [
+  'Byline',
+  'Excerpt',
+  'FeaturedImageMeta',
+  'FeatureOnTermArchive',
+  'PublishedDate',
+  'RelatedContent',
+  'ShareButtons',
+  'Spacer',
+  'UpdatedDate',
+];
+
+export default function PostFills() {
   const postType = useSelect((selector) => selector(editorStore).getCurrentPostType(), []);
 
   if (postType !== 'post') {
     return null;
   }
 
+  const Components = {};
+  requiredComponents.forEach((name) => {
+    Components[name] = () => null;
+
+    if (window?.Amnesty?.DataHandling.Components[name]) {
+      Components[name] = window?.Amnesty?.DataHandling.Components[name];
+    }
+  });
+
   return (
     <>
       <Fill name="amnesty/metadata/group/header">
         {(props) => (
           <>
-            <Byline {...props} />
-            <Spacer />
-            <PublishedDate {...props} />
-            <UpdatedDate {...props} />
-            <Spacer />
-            <ShareButtons {...props} />
+            <Components.Byline {...props} />
+            <Components.Spacer />
+            <Components.PublishedDate {...props} />
+            <Components.UpdatedDate {...props} />
+            <Components.Spacer />
+            <Components.ShareButtons {...props} />
           </>
         )}
       </Fill>
@@ -39,18 +50,18 @@ export default function DefaultFills() {
             <PostFeaturedImageCheck>
               <PostFeaturedImage />
             </PostFeaturedImageCheck>
-            <Spacer height="20px" />
-            <FeaturedImageMeta {...props} />
-            <Spacer />
-            <RelatedContent {...props} />
+            <Components.Spacer height="20px" />
+            <Components.FeaturedImageMeta {...props} />
+            <Components.Spacer />
+            <Components.RelatedContent {...props} />
           </>
         )}
       </Fill>
       <Fill name="amnesty/metadata/group/curation">
         {(props) => (
           <>
-            <Excerpt {...props} />
-            <FeatureOnTermArchive {...props} />
+            <Components.Excerpt {...props} />
+            <Components.FeatureOnTermArchive {...props} />
           </>
         )}
       </Fill>

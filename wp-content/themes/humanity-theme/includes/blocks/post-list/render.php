@@ -20,7 +20,7 @@ if ( ! function_exists( 'amnesty_list_process_query' ) ) {
 			return null;
 		}
 
-		$cache_key = hash( 'xxh3', $query->request );
+		$cache_key = hash( 'xxh3', (string) $query?->request );
 		$cached    = wp_cache_get( $cache_key );
 
 		if ( is_array( $cached ) ) {

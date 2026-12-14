@@ -3,7 +3,7 @@ const { __ } = wp.i18n;
 function createPositionAdjuster(article, tooltip) {
   const articleBounds = article.getBoundingClientRect();
 
-  return function (entries) {
+  return function adjuster(entries) {
     entries.forEach((entry) => {
       tooltip.style.removeProperty('--offset');
       tooltip.style.removeProperty('--embellish-offset');
@@ -62,7 +62,7 @@ const CLOSE_DELAY = 400;
 function createEventHandler(references, tooltip, tooltipContent) {
   let timeout;
 
-  return function (event) {
+  return function handler(event) {
     if (timeout) {
       clearTimeout(timeout);
     }
