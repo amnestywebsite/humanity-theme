@@ -1,4 +1,4 @@
-.wp-block-amnesty-core-term-list .navigation {
+:is(.wp-block-amnesty-core-term-list, .wp-block-amnesty-core-a-z) .navigation {
   margin-bottom: 48px;
   text-align: center;
 
@@ -11,7 +11,7 @@
   }
 }
 
-.wp-block-amnesty-core-term-list .navigation button {
+:is(.wp-block-amnesty-core-term-list, .wp-block-amnesty-core-a-z) .navigation button {
   appearance: none;
   border: none;
   margin: 1px;
@@ -50,19 +50,19 @@
   }
 }
 
-.wp-block-amnesty-core-term-list .listContainer {
+:is(.wp-block-amnesty-core-term-list, .wp-block-amnesty-core-a-z) .listContainer {
   display: flex;
   align-items: stretch;
 }
 
-.wp-block-amnesty-core-term-list .activeLetter {
+:is(.wp-block-amnesty-core-term-list, .wp-block-amnesty-core-a-z) .activeLetter {
   flex-basis: 10%;
   font-family: var(--wp--preset--font-family--secondary);
   font-size: 80px;
   line-height: 1;
 }
 
-.wp-block-amnesty-core-term-list .listItems {
+:is(.wp-block-amnesty-core-term-list, .wp-block-amnesty-core-a-z) .listItems {
   flex-direction: row;
   display: flex;
   flex-wrap: wrap;
@@ -71,7 +71,8 @@
   list-style: none;
 }
 
-.wp-block-amnesty-core-term-list .listItem {
+.wp-block-amnesty-core-term-list .listItem,
+.wp-block-amnesty-core-a-z .listItems > li {
   display: inline-flex;
   flex: 1 1 100%;
   max-width: 100%;
@@ -94,7 +95,11 @@
   }
 }
 
-.wp-block-amnesty-core-term-list .listItems a {
+.wp-block-amnesty-core-a-z .wp-block-term-name {
+  margin: 0;
+}
+
+:is(.wp-block-amnesty-core-term-list, .wp-block-amnesty-core-a-z) .listItems a {
   text-decoration: none;
   color: inherit;
 
@@ -106,7 +111,7 @@
   }
 }
 
-.rtl .wp-block-amnesty-core-term-list .navigation {
+.rtl :is(.wp-block-amnesty-core-term-list, .wp-block-amnesty-core-a-z) .navigation {
   @include mq(small) {
     text-align: right;
   }

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "amnesty-core/term-children",
+  "title": "Term Children",
+  "category": "amnesty-core",
+  "description": "List the child terms of the current term.",
+  "textdomain": "amnesty",
+  "ancestor": ["core/term-template"],
+  "attributes": {
+    "types": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "usesContext": ["termId", "taxonomy"],
+  "supports": {
+    "html": false
+  }
+}
