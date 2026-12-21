@@ -24,7 +24,7 @@ if ( ! function_exists( 'render_hero_block' ) ) {
 			[
 				'align'              => '',
 				'background'         => '',
-				'className'          => 'wp-block-amnesty-core-hero',
+				'className'          => '',
 				'content'            => '',
 				'ctaLink'            => '',
 				'ctaText'            => '',

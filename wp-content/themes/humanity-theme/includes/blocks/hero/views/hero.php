@@ -2,7 +2,7 @@
 
 $trimmed_content = remove_empty_p( trim( $content ) );
 
-$classname = [];
+$classname = [ 'wp-block-amnesty-core-hero' ];
 
 if ( $attrs['align'] ) {
 	$classname[] = 'is-aligned-' . $attrs['align'];
