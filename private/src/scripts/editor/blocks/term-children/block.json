@@ -16,7 +16,7 @@
       }
     }
   },
-  "usesContext": ["termId", "taxonomy"],
+  "usesContext": ["termId", "taxonomy", "termQuery"],
   "supports": {
     "html": false
   }

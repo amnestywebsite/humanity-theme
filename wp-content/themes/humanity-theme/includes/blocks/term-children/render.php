@@ -25,7 +25,7 @@ if ( ! function_exists( 'amnesty_render_term_children_block' ) ) {
 			[
 				'taxonomy'   => $block->context['taxonomy'],
 				'parent'     => absint( $block->context['termId'] ),
-				'hide_empty' => false,
+				'hide_empty' => ! empty( $block->context['termQuery']['hideEmpty'] ),
 			]
 		);
 

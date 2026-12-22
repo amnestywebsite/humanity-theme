@@ -23,7 +23,7 @@ if (taxonomy) {
         order: 'asc',
         orderBy: 'name',
         include: [],
-        hideEmpty: false,
+        hideEmpty: true,
         showNested: false,
         inherit: false,
       },

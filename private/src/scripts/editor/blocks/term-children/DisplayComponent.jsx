@@ -24,7 +24,8 @@ const locationTypes = [
  */
 export default function DisplayComponent({ attributes, context, setAttributes }) {
   const { types } = attributes;
-  const { termId, taxonomy } = context;
+  const { termId, taxonomy, termQuery } = context;
+  const hideEmpty = !!termQuery?.hideEmpty;
   const blockProps = useBlockProps({ className: 'children' });
   const isLocation = taxonomy === window.aiSettings?.locationSlug;
 
@@ -33,14 +34,14 @@ export default function DisplayComponent({ attributes, context, setAttributes })
       termId && taxonomy
         ? select(coreStore).getEntityRecords('taxonomy', taxonomy, {
             parent: termId,
-            hide_empty: false,
+            hide_empty: hideEmpty,
             orderby: 'name',
             order: 'asc',
             per_page: -1,
             _fields: 'id,name,link,type',
           })
         : null,
-    [termId, taxonomy],
+    [termId, taxonomy, hideEmpty],
   );
 
   const visible = (children || []).filter(
