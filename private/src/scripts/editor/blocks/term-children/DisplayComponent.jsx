@@ -14,23 +14,27 @@ const { __ } = wp.i18n;
  */
 export default function DisplayComponent({ attributes, context, setAttributes }) {
   const { types } = attributes;
-  const { termId, taxonomy } = context;
+  const { termId, taxonomy, termQuery } = context;
+  const hideEmpty = !!termQuery?.hideEmpty;
   const blockProps = useBlockProps({ className: 'children' });
   const isLocation = taxonomy === window.aiSettings?.locationSlug;
 
   const children = useSelect(
-    (select) =>
-      termId && taxonomy
-        ? select(coreStore).getEntityRecords('taxonomy', taxonomy, {
-            parent: termId,
-            hide_empty: false,
-            orderby: 'name',
-            order: 'asc',
-            per_page: -1,
-            _fields: 'id,name,link,type',
-          })
-        : null,
-    [termId, taxonomy],
+    (select) => {
+      if (!termId || !taxonomy) {
+        return null;
+      }
+
+      return select(coreStore).getEntityRecords('taxonomy', taxonomy, {
+        parent: termId,
+        hide_empty: hideEmpty,
+        orderby: 'name',
+        order: 'asc',
+        per_page: -1,
+        _fields: 'id,name,link,type',
+      });
+    },
+    [termId, taxonomy, hideEmpty],
   );
 
   const visible = (children || []).filter((term) => !isLocation || hasLocationType(term, types));
