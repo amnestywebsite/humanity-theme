@@ -16,7 +16,7 @@ if ( ! function_exists( 'register_term_children_block' ) ) {
 			[
 				'render_callback' => 'amnesty_render_term_children_block',
 				'editor_script'   => 'amnesty-core-blocks-js',
-				'uses_context'    => [ 'termId', 'taxonomy' ],
+				'uses_context'    => [ 'termId', 'taxonomy', 'termQuery' ],
 				'attributes'      => [
 					'types' => [
 						'type'    => 'array',
