@@ -22,6 +22,8 @@ Select the Terms List block. If the old block used a taxonomy other than Countri
 
 The old block showed every top-level term by name, or only the regions if Show only Regions/Subregions was on. On the Countries page that's Africa, Americas, Asia and the Pacific, Europe and Central Asia, Middle East and North Africa. If you pick none, Terms List shows top-level terms by name, which on the Countries taxonomy includes terms that aren't regions.
 
+The old block also showed terms with no posts. Terms List hides them by default, child terms included. To show them, turn on Show empty terms in the Settings panel.
+
 Match the other settings like this:
 
 | Old Regions setting | What to do in the new block |
