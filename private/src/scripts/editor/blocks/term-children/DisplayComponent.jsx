@@ -30,17 +30,20 @@ export default function DisplayComponent({ attributes, context, setAttributes })
   const isLocation = taxonomy === window.aiSettings?.locationSlug;
 
   const children = useSelect(
-    (select) =>
-      termId && taxonomy
-        ? select(coreStore).getEntityRecords('taxonomy', taxonomy, {
-            parent: termId,
-            hide_empty: hideEmpty,
-            orderby: 'name',
-            order: 'asc',
-            per_page: -1,
-            _fields: 'id,name,link,type',
-          })
-        : null,
+    (select) => {
+      if (!termId || !taxonomy) {
+        return null;
+      }
+
+      return select(coreStore).getEntityRecords('taxonomy', taxonomy, {
+        parent: termId,
+        hide_empty: hideEmpty,
+        orderby: 'name',
+        order: 'asc',
+        per_page: -1,
+        _fields: 'id,name,link,type',
+      });
+    },
     [termId, taxonomy, hideEmpty],
   );
 
