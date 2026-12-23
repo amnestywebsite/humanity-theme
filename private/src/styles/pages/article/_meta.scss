@@ -13,7 +13,8 @@
 .article-metaData {
   border-top: 1px solid;
   border-bottom: 1px solid;
-  display: flex;
+  display: flex !important;
+  flex-wrap: wrap;
   justify-content: space-between;
   padding: 10px 0;
   font-size: var(--wp--preset--font-size--regular);

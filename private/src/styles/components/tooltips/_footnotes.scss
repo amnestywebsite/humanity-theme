@@ -1,5 +1,5 @@
 sup.fn {
-  @include mq(small) {
+  @media screen and (min-width: map-get($mq-breakpoints, 'small')) {
     position: relative;
   }
 }
@@ -23,7 +23,7 @@ sup.fn {
   border: 1px solid var(--wp--preset--color--grey-light);
   box-shadow: 0 20px 48px 0 rgba(0, 0, 0, 0.2);
 
-  @include mq(small) {
+  @media screen and (min-width: map-get($mq-breakpoints, 'small')) {
     position: absolute;
     bottom: 24px; // margin + embellishment / 2 + breathing room
     left: var(--offset, -12px); // embellishment offset
@@ -50,12 +50,12 @@ sup.fn {
   padding: 0;
   align-self: end;
 
-  @include mq(small) {
+  @media screen and (min-width: map-get($mq-breakpoints, 'small')) {
     display: none;
   }
 }
 
-@include mq(small) {
+@media screen and (min-width: map-get($mq-breakpoints, 'small')) {
   .footnote-tooltip::after {
     content: "";
     position: absolute;
