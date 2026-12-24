@@ -9,6 +9,9 @@ registerBlockType('amnesty-core/regions', {
   // translators: [admin]
   keywords: [__('Terms', 'amnesty')],
   category: 'amnesty-core',
+  supports: {
+    inserter: false,
+  },
 
   attributes: {
     title: {

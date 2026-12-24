@@ -18,6 +18,9 @@ registerBlockType('amnesty-core/term-list', {
   ],
   icon: 'editor-textcolor',
   category: 'amnesty-core',
+  supports: {
+    inserter: false,
+  },
 
   attributes: {
     title: {
