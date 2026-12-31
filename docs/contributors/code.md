@@ -15,6 +15,8 @@ This guide assumes you have an available Virtual Host or Docker environment thro
 #### Setting Up
 - Clone the repo into your chosen directory.  
 - Using [WP CLI](https://developer.wordpress.org/cli/commands/), install WordPress into the same directory as the repo: `wp core download --skip-content`.  
+  You can skip this step if you use [`@wordpress/env`](#local-development-environment-with-wordpressenv), which provides WordPress for you.  
+  On a case-insensitive filesystem, which is the default on macOS and Windows, WordPress' `license.txt` replaces the project's `LICENSE.txt`. Restore it with `git checkout -- LICENSE.txt`.  
 - Install PHP dependencies: `composer install`  
   This step installs our [PHPCS](https://github.com/PHPCSStandards/PHP_CodeSniffer) toolchain, and will allow you to scan your code changes for any stylistic incompatibilities. It's important to run PHPCS (`composer lint`) prior to creating any Pull Requests, as PRs are auto-rejected if any issues are found.  
 - Install and build the theme assets: `cd ./private && yarn && yarn build`  
@@ -24,6 +26,7 @@ This guide assumes you have an available Virtual Host or Docker environment thro
 #### Local development environment with `@wordpress/env`
 If you choose to, you can use `@wordpress/env` which will provision a local development environment using Docker. 
 To get started run `yarn env start` from within the `./private` directory.
+The first start can take several minutes, as it downloads the Docker images and plugins.
 
 The site will be available at http://localhost:8888
 You can login at http://localhost:8888/wp-admin with username `admin` and password `password`.
@@ -49,7 +52,7 @@ Primary branches are listed in the [branch model](#branch-model) section.
 
 ### Developing Code
 Once you have the project installed and set up, and you have branched off from `main` onto your task branch, you're ready to start coding. There are few things we'd appreciate you bearing in mind whilst writing code, and we provide tools which should help you with that.  
-We have strict stylistic requirements for SCSS, JavaScript, and PHP, with Shell Script requirements on the roadmap. To make these requirements easier to implement, we provide automated linting of SCSS and JavaScript as part of our build process. Unfortunately PHP linting is more manual but, once you have the config installed (see [Before Setup](#before-setup)), you can automate this through configuring your code editor.  
+We have strict stylistic requirements for SCSS, JavaScript, and PHP, with Shell Script requirements on the roadmap. To make these requirements easier to implement, we provide automated linting of SCSS and JavaScript as part of our build process. Unfortunately PHP linting is more manual but, once you have the config installed (see [Setting Up](#setting-up)), you can automate this through configuring your code editor.  
 When working with SCSS or JavaScript, we have several commands you can run from within the `./private` directory for compilation, which will also warn you about any stylistic inconsistencies:  
 - `yarn build:dev` will compile all assets once (CSS, JS, etc.) in development mode, which includes good sourcemapping and unminified code  
 - `yarn build:prod` will compile all assets once in production mode, which includes fast sourcemapping and minified code  
@@ -100,7 +103,7 @@ Only branches that have met all of the following criteria should be merged into 
 
 ## Releases
 
-As mentioned in the [Branch Model](#branch-model) section, commits to [`main`](#main) trigger a build in Travis CI that creates a draft release in GitHub. Only one draft can be present at a time, so new commits will overwrite the existing draft.  
+As mentioned in the [Branch Model](#branch-model) section, commits to [`main`](#main) trigger a [GitHub Actions](https://github.com/amnestywebsite/humanity-theme/blob/main/.github/workflows/env-main.yml) build that creates a draft release in GitHub. Only one draft can be present at a time, so new commits will overwrite the existing draft.  
 
 When creating a new release, the final commit to `main` should contain the appropriate version bump in [`/wp-content/themes/humanity-theme/style.css`](https://github.com/amnestywebsite/humanity-theme/blob/main/wp-content/themes/humanity-theme/style.css), and an update to the changelog at [`/CHANGELOG.md`](https://github.com/amnestywebsite/humanity-theme/blob/main/CHANGELOG.md).  
 
